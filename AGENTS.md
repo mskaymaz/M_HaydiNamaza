@@ -63,3 +63,7 @@ This file is the only bootstrap file for AI coding assistants.
 
 ## IST-001 Denetim & Başlangıç Hatırlatıcısı
 - Bu repoda çalışmaya başlandığında ilk olarak `STATE.md` içindeki **IST-001 Denetim Hatırlatıcısı** maddeleri kontrol edilir ve [IST-001 Anayasası](D:\Code\mskaymaz\istisare\istisareler\001-uygulama-anayasasi-ve-repo-mimarisi.md) ile hizalanır.
+
+
+## Diyanet 2027+ Vakit, Kıble & Cloudflare R2 Veri Rehberi
+- 2027+ yıllık vakitler (Cloudflare R2 `media.msklabs.org` + yerel TR paketi) ve küresel kıble veri şeması için `docs/DIYANET_R2_VERI_MIMARISI.md` dosyasını okuyun.

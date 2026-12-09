@@ -10,7 +10,7 @@
 Diyanet yöntemi seçiliyken uygulama vakitleri şu kesin sırayla çözmelidir:
 
 1. **Yerel Türkiye Paketi (Yalnızca `countryId == "2"`):** Uygulama içi `assets/data/prayer/diyanet/<yıl>/` dizininden ağ isteği olmadan okunur.
-2. **Cloudflare R2 CDN (`2027+`, Tüm Dünya — 8.608 Konum):** Yerelde yoksa (yurt dışı veya yerel pakette bulunmayan yıl/konum) tek HTTP GET ile yılın tamamı çekilir ve bellek/disk önbelleğine alınır.
+2. **Cloudflare R2 CDN (`2026+`, Tüm Dünya — 8.608 Konum):** Yerelde yoksa (yurt dışı veya yerel pakette bulunmayan yıl/konum) tek HTTP GET ile yılın verisi (`2026` için Aralık 2026, `2027+` için tam yıl) çekilir ve bellek/disk önbelleğine alınır.
 3. **Canlı Üçüncü Parti Yedek API:** R2 yanıt vermezse `https://ezanvakti.imsakiyem.com/api/prayer-times/<cityId>/daily` denenir.
 4. **Son Çare:** `Aladhan` API veya cihaz içi astronomik hesaplama (`PrayerEngine`).
 

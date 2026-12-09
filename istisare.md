@@ -27,18 +27,19 @@ Tarih: 2026-12-08
 * **Ana Ekran Widget'ları:** Android `AppWidgetProvider` yerine iOS için `WidgetKit` (SwiftUI + App Group) gerekir.
 * **Config & Mağaza Linkleri:** `lib/core/config/config_registry.dart` içindeki varsayılan `timeZone: 'Europe/Istanbul'` konuma göre dinamikleştirilmeli; `lib/features/shared_settings/shared_settings_app_config.dart` içindeki `.apk` güncelleme fallback URL'i platforma göre (Play Store / App Store / Desktop Release) ayrılmalıdır.
 
-### B. Ortak Veri Mimarisi (`Avkat` + `Cloudflare R2 2027+`)
-`D_HaydiNamaza/docs/DIYANET_R2_VERI_MIMARISI.md` içinde tanımlanan ortak öncelik sırası tüm platformlar için standart alınmalıdır:
-1. Yerel önbellek / paket
-2. Cloudflare R2 CDN (`2027+`, `https://media.msklabs.org/prayer/<yıl>/cities/<cityId>.json`)
-3. Canlı yedek API (`ezanvakti.imsakiyem.com`)
-4. Son çare (`Aladhan` / yerel astronomik hesaplama)
+### B. Ortak Veri Mimarisi (`Avkat` + `Cloudflare R2`)
+1. **Vakit Verisi (`2026+`):** `D_HaydiNamaza/docs/DIYANET_R2_VERI_MIMARISI.md` içinde tanımlanan ortak öncelik sırası tüm platformlar için standart alınmalıdır:
+   1. Yerel önbellek / paket
+   2. Cloudflare R2 CDN (`2026+`, `https://media.msklabs.org/prayer/<yıl>/cities/<cityId>.json`)
+   3. Canlı yedek API (`ezanvakti.imsakiyem.com`)
+   4. Son çare (`Aladhan` / yerel astronomik hesaplama)
+2. **Günlük İçerik Verisi (Ayet / Hadis / Esma-Sıfat):** Mevcut GitHub (`raw.githubusercontent.com/mskaymaz/AllApp/main/data/daily_content/v1`) üzerinden çekilen onaylı günlük içerik paketleri (`ayahs.v1.approved.json`, `hadiths.v1.approved.json`, `esmaul_husna.v1.approved.json`, `sequence.v1.json`) de **Cloudflare R2 (`media.msklabs.org`)** üzerinden sunulacak; yerel `assets/data/daily_content/approved/` (ve geçiş sürecinde GitHub) yedek katman olarak korunacaktır.
 
 ---
 
 ## 3. Önerilen Ortak Çatı Yapısı
 
-1. **Saf Dart Ortak Çekirdek:** `prayer_engine`, `prayer_times` (R2 + Avkat + Aladhan + Cache), `daily_content`, `qibla`, `shared_settings` (`AllApp v2`), `l10n` (TR/EN/AR).
+1. **Saf Dart Ortak Çekirdek (Tam Özellik Eşitliği):** `prayer_engine`, `prayer_times` (R2 + Avkat + Aladhan + Cache), `daily_content` (R2 tabanlı Ayet/Hadis/Esma-Sıfat), `qibla`, `shared_settings` (`AllApp v2`), `l10n` (TR/EN/AR) ve eklenecek tüm yeni modüller; `M_HaydiNamaza` (Android/iOS) ve `D_HaydiNamaza` (Desktop) dahil **tüm platform yapılara eksiksiz** sunulacaktır.
 2. **Platform Soyutlama Katmanı (`lib/core/platform/`):**
    * `PrayerReminderScheduler` (Android AlarmManager / iOS UNUserNotificationCenter / Desktop bildirim)
    * `SystemSilenceCapability` (Android destekli, iOS/Desktop desteklenmiyor)
@@ -50,33 +51,75 @@ Tarih: 2026-12-08
 
 ---
 
-## 4. Ek Modül Kararları (Ana Sayfa Dışı & İsteğe Bağlı İndirme)
+## 4. Netleştirilmiş Modül Mimarisi (Ana Sayfa Dışı & Bağımsız Yapılar)
 
-### A. Navigasyon ve Yerleşim Prensibi
-* **Ana Sayfa Korunur:** Kur'an, Dualar ve Tesbihat gibi yeni modüllerin **hiçbiri** ana sayfaya (`Vakitler + Sayaç + Günün İçeriği`) yerleştirilmez.
-* **Ayrı Sayfa / Sekme Yapısı:** Erişim yalnızca menü/çekmece veya sade bir link üzerinden açılan ayrı sayfa/sekme yapısıyla (`lib/features/tasbihat/`, `lib/features/duas/`, `lib/features/quran/`) sağlanır; modüller yalnızca açıldığında yüklenir.
-* **Multiplatform Görünüm:** Mobilde (Android/iOS) ayrı sayfa veya sekmeli görünüm, Masaüstünde (`D_HaydiNamaza`) yan panel veya ayrı sekme olarak aynı Dart kodundan çalışır.
+### A. Yerleşim Prensibi
+* **Ana Sayfa Korunur:** Ana sayfada yalnızca **Vakitler + Sayaç + Günün İçeriği** yer alır; yeni modüllerin hiçbiri ana sayfayı kalabalıklaştırmaz.
+* **Net Modül Sınırları:** Her yeni özellik "ortaya karışık" değil, kendi bağımsız klasörü/sayfası (`lib/features/<modül>/`) olan, menü/çekmece üzerinden açıldığında yüklenen ayrı bir modül olarak tasarlanır (Masaüstünde yan panel/sekme).
 
-### B. Boyut ve İsteğe Bağlı İndirme (On-Demand) Stratejisi
-Uygulamayı şişirmemek ve kullanmayan kullanıcıya veri yüklememek için içerikler Cloudflare R2 (`media.msklabs.org`) üzerinden isteğe bağlı indirilir; bir kez indirildiğinde yerel önbellekte çevrimdışı çalışır:
+### B. Net Modül Listesi ve Veri Stratejisi
+| # | Modül / Yapı | Kaynak & Boyut | Kapsam ve Durum |
+| :--- | :--- | :--- | :--- |
+| 1 | **Tesbihat & Zikirmatik** (`tasbihat/`) | **Yerleşik** (~20–50 KB) | Namaz tesbihatı ve serbest zikirmatik. *(Taslak onaylı, detaylandırılacak)* |
+| 2 | **Dualar** (`duas/`) | **R2 On-Demand** (~200–400 KB) | Kategori bazlı metin + meal (`approved` + kaynak metadata). *(Detaylandırılacak)* |
+| 3 | **Kur'an-ı Kerim** (`quran/`) | **R2 On-Demand** (~1–4 MB metin) | Sure/tam metin + TR/EN meal, *"Kaldığım Yer"* & hatim takibi. **Sesli/canlı tilavet düşünülmemektedir.** |
+| 4 | **Hicri Takvim & Dini Günler** (`religious_calendar/`) | **Yerleşik / Avkat Hicri** | Kandiller, Üç Aylar, Ramazan ve Aşure takvimi + gün kartı. *(Detaylandırılacak)* |
+| 5 | **Yakındaki Camiler** | **Harici Harita / Kısayol** | Sonraki sohbette ayrıntılı istişare edilecek. |
 
-| Modül | Tahmini Boyut | Karar |
-| :--- | :--- | :--- |
-| **Tesbihat / Zikirmatik** | ~20–50 KB | **Yerleşik** (yer kaplamaz; namaz tesbihatı + serbest zikirmatik) |
-| **Dualar (Metin + Meal)** | ~200–400 KB (JSON) | **İsteğe bağlı R2 indirme** (kategori bazlı, `approved` + kaynak metadata zorunlu) |
-| **Kur'an (Tam Metin + TR/EN Meal)** | ~1 MB sıkıştırılmış / ~3–4 MB açık | **İsteğe bağlı R2 indirme** (kullanıcı girince sure veya tam paket olarak indirir) |
-| **Kur'an Sesli Tilavet (Varsa)** | 500 MB – 1.5 GB | **Kesinlikle isteğe bağlı** (sure bazlı indirme/dinleme) |
+* **Kapsam Dışı Bırakılanlar:** **Pratik İlmihal** (`ilmihal/`) ve **Kur'an Sesli/Canlı Tilavet** düşünülmemektedir.
+* **Netleştirilecek Not (`worship_tracker`):** Önceki taslakta geçen *Kaza namazı/oruç ve "Kıldım" takibi* başlığı henüz karara bağlanmamıştır; istenirse sonraki sohbette değerlendirilecektir.
+
+### C. Mevcut Kartlara Eklenecek Küçük İyileştirmeler (Ayrı Modül Değil)
+* **Ramazan Akıllı Sayaç:** Ramazan ayında ana sayaç kartında *"İftara / Sahura Kalan Süre"* vurgusu ve sahur uyarısı.
+* **Kart Paylaşımı:** Günün Ayeti/Hadisi/Duası kartını sade görsel kart olarak paylaşma.
 
 ---
 
-## 5. Kullanıcıya Fayda Sağlayacak Ek Özellik Fikirleri (Hafif & Yüksek Güven)
+## 5. `M_Rekatsay` Standart Ayarlar & Ortak Servis Hizalaması
+* `D:\Code\mskaymaz\M_Rekatsay` içindeki **uygulamaya özel ayarlar** (`ayarlar_genel_bolumu`, `ayarlar_renk_bolumu`, `ayarlar_kalibrasyon_bolumu`, `ayarlar_gelismis_bolumu` vb.) **taşınmayacaktır**; `M_HaydiNamaza` kendi uygulamaya özel ayarlarını korur.
+* Yalnızca aşağıdaki **ortak standart bölümler** `M_Rekatsay` yapısından birebir alınarak yerleştirilecektir:
+  1. **Uygulama Dili** *(en üstte, **açılır liste / dropdown** şeklinde)*
+  2. **Biz Kimiz** (`ayarlar_biz_kimiz_bolumu`)
+  3. **Diğer Uygulamalarımız** (`ayarlar_diger_uygulamalar_bolumu`)
+  4. **Güncelleme ve Uygulama Bilgileri** (`ayarlar_uygulama_bilgileri_bolumu`)
+  5. **Bize Ulaşın** *(iletişim / geri bildirim)*
+  6. **Destek Olabilirsiniz** (`ayarlar_destek_bolumu` / `ayarlar_dua_destek_bolumu`)
+* **Ortak Servisler (`ozellikler/ortak/servisler/`):** `eco_telemetri_servisi`, `guncelleme_servisi` ve `analiz_servisi` sözleşmeleri birebir hizalanır.
 
-1. **Tek Dokunuşla "Yakındaki Camiler" (0 KB):** Ağır harita SDK'sı olmadan, GPS koordinatını cihazdaki Google Maps / Apple Maps uygulamasına `"yakındaki camiler"` aramasıyla aktaran pratik kısayol.
-2. **Dini Günler, Kandiller ve Hicri Takvim Rehberi:** Diyanet/Avkat Hicri takvimine bağlı olarak Üç Aylar, Kandiller, Ramazan ve Aşure gibi günleri önceden hatırlatan ve o güne özel kısa bilgi/dua kartı açan hafif takvim ekranı.
-3. **Kaza Namazı & Oruç Takipçisi:** Tamamen cihaz içi çalışan, sade kaza borcu sayacı.
-4. **Namaz Alışkanlığı / "Kıldım" İşaretleme (Opsiyonel):** İsteyen kullanıcılar için günlük vakitlerin yanında sade tamamlama işareti ve kişisel özet (tamamen yerel).
-5. **Pratik İlmihal / Yolcu Kartları (On-Demand JSON):** Seferilik, sehiv secdesi, cuma/bayram namazı kılınışı ve namazı bozan durumlar gibi 30 saniyelik pratik bilgi kartları.
-6. **Zarif Ayet / Hadis / Dua Kartı Paylaşımı:** Günün Ayeti, Hadisi veya Duasını reklamsız/sade bir görsel kart olarak WhatsApp/Telegram'da paylaşma.
-7. **Ramazan (İftar / Sahur) Akıllı Modu:** Ramazan ayında ana sayaç kartında *"İftara Kalan Süre"* / *"Sahura Kalan Süre"* vurgusu ve isteğe bağlı sahur uyarısı.
-8. **Kur'an "Kaldığım Yer" & Hatim Takibi:** Kur'an modülü indirildiğinde aktif olan son okunan sayfa/ayet yer imi ve günlük sayfa hedefi.
+---
+
+## 6. Avkat → Cloudflare R2 Üretim ve Uygulama Dağıtım Yapısı (2026-12-09)
+
+> **AI Kod Ajanları İçin Referans:** Yeni güncellenecek tüm uygulamalar (`M_HaydiNamaza`, `D_HaydiNamaza` ve gelecek iOS hedefi) vakit ve uzak veri okumasında aşağıdaki yerleşimi ve Cloudflare R2 altyapısını standart olarak kullanır.
+
+### A. Avkat Kaynak ve Çıktı Yerleşimi (`D:\Code\mskaymaz\Avkat`)
+* **Türkiye Ham Verileri:** `raw\prayer\daterange\<yıl>\<il_slug>\daterange_<ilce>_<cityId>_<yıl>.latest.json` (`81` il, `869` konum).
+* **Yurt Dışı Ham Verileri:** `raw\prayer\daterange\<yıl>\global\<countryId>\daterange_<cityId>_<yıl>.latest.json` (`7.739` konum; `2026` için yalnızca Aralık `2026-12-01`–`2026-12-31` çekildi, Karadağ/`33391` API'de 404 döndüğü için `2026`'da `7.738` yurt dışı konumu üretildi).
+* **R2 Hazır JSON Çıktıları:** `processed\prayer\r2\<yıl>\cities\<cityId>.json` (`2026`: `8.607` dosya, `2027`: `8.608` dosya; şema: `{"id":"<cityId>","year":<yıl>,"days":[["YYYY-MM-DD","fajr","sunrise","dhuhr","asr","maghrib","isha"], ...]}`).
+* **Üretim ve Yükleme Scriptleri (`Avkat\scripts\`):**
+  * `2026` (Aralık): `fetch_dec2026_r2.py` (TR yerel + global Awqat DateRange çekimi) ve `upload_2026_r2.py` (`wrangler r2 object put` ile `msklabs-media/prayer/2026/cities/` yüklemesi).
+  * `2027` (Tam Yıl): `build_2027_app_packages.py` ve `upload_2027_r2.py`.
+  * Yükleme durum logları: `Avkat\logs\r2_2026_uploaded.txt` ve `Avkat\logs\r2_2027_uploaded.txt`.
+
+### B. Cloudflare R2 (`media.msklabs.org`) ve Uygulama Entegrasyonu
+* **Canlı R2 Uç Noktaları:**
+  * `https://media.msklabs.org/prayer/2026/cities/<cityId>.json` (Aralık 2026 — `8.607` konum aktif, `Cache-Control: public, max-age=31536000`).
+  * `https://media.msklabs.org/prayer/2027/cities/<cityId>.json` (Tam yıl 2027 — `8.608` konum aktif).
+* **Uygulama İstemcisi (`M_HaydiNamaza`):**
+  * `lib/app/diyanet_prayer_times_client.dart` içinde `date.year >= 2026` için R2 birincil uzak kaynak olarak aktiftir (`${date.year}/$districtId` yıllık önbellek anahtarı sayesinde `2026 → 2027` geçişi kesintisiz çalışır).
+  * `assets/data/prayer/diyanet/2027/` (`pubspec.yaml` içinde tanımlı) Türkiye için çevrimdışı yerel paket olarak korunur; `2026` için `provinces/` paketi tutulmadığından doğrudan R2 kullanılır.
+  * R2'da bulunmayan nadir konumlarda (ör. `2026` için `33391`) istemci otomatik olarak `ezanvakti.imsakiyem.com` veya yerel astronomik hesaplamaya (`PrayerEngine`) düşer.
+
+---
+
+## 7. İstişare Edilen Maddeler Özeti (Karar & Devam Listesi)
+> **"Neleri istişare etmiştik?"** sorusunun tek bakışta özeti; kalan detaylar sonraki sohbette analiz edilip `TASKS` yapısına dönüştürülecektir:
+
+1. **Ortak Multiplatform Çatı:** `M_HaydiNamaza` Flutter/Dart çekirdeği + `lib/core/platform/` soyutlaması ile Android, iOS ve `D_HaydiNamaza` (Desktop) arasında **tam özellik eşitliği** (kararlaştırıldı).
+2. **Cloudflare R2 Vakit Altyapısı (`2026+`):** Aralık 2026 (`8.607` konum) ve Tam Yıl 2027 (`8.608` konum) `media.msklabs.org` üzerine yüklendi; `date.year >= 2026` istemcisi R2'ya bağlandı (tamamlandı).
+3. **Günlük İçerik R2 Geçişi:** Ayet/Hadis/Esma-Sıfat paketlerinin GitHub yerine Cloudflare R2 üzerinden sunulması, yerel/GitHub'ın yedek kalması (kararlaştırıldı, kod geçişi yapılacak).
+4. **`M_Rekatsay` Ortak Ayarlar Hizalaması:** Yalnızca *Uygulama Dili (en üstte açılır liste)*, *Biz Kimiz*, *Diğer Uygulamalarımız*, *Güncelleme ve Uygulama Bilgileri*, *Bize Ulaşın*, *Destek Olabilirsiniz* bölümleri ve ortak servisler (`eco_telemetri`, `guncelleme`, `analiz`) birebir alınacak; uygulamaya özel ayarlar taşınmayacak (kararlaştırıldı).
+5. **Kapsam Dışı Bırakılanlar:** *Pratik İlmihal* ve *Kur'an Sesli/Canlı Tilavet* çıkarıldı; *worship_tracker* (kaza/ibadet takibi) henüz karara bağlanmadı.
+6. **Sonraki Sohbette Detaylandırılıp `TASKS`'a Eklenecekler:** *Tesbihat & Zikirmatik*, *Dualar*, *Kur'an (metin + meal + yer imi/hatim)*, *Hicri Takvim & Dini Günler*, *Yakındaki Camiler*, *Ramazan akıllı sayaç* ve *kart paylaşımı*.
+
 

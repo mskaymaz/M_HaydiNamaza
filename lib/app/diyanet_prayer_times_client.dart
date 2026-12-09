@@ -41,7 +41,7 @@ class DiyanetPrayerTimesClient {
   }) async {
     final config = ConfigRegistry.dataSources.diyanet;
 
-    if (date.year >= 2027) {
+    if (date.year >= 2026) {
       final r2Timings = await _tryFetchFromR2(
         districtId: districtId,
         date: date,

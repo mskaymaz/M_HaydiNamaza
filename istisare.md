@@ -121,5 +121,62 @@ Tarih: 2026-12-08
 4. **`M_Rekatsay` Ortak Ayarlar Hizalaması:** Yalnızca *Uygulama Dili (en üstte açılır liste)*, *Biz Kimiz*, *Diğer Uygulamalarımız*, *Güncelleme ve Uygulama Bilgileri*, *Bize Ulaşın*, *Destek Olabilirsiniz* bölümleri ve ortak servisler (`eco_telemetri`, `guncelleme`, `analiz`) birebir alınacak; uygulamaya özel ayarlar taşınmayacak (kararlaştırıldı).
 5. **Kapsam Dışı Bırakılanlar:** *Pratik İlmihal* ve *Kur'an Sesli/Canlı Tilavet* çıkarıldı; *worship_tracker* (kaza/ibadet takibi) henüz karara bağlanmadı.
 6. **Sonraki Sohbette Detaylandırılıp `TASKS`'a Eklenecekler:** *Tesbihat & Zikirmatik*, *Dualar*, *Kur'an (metin + meal + yer imi/hatim)*, *Hicri Takvim & Dini Günler*, *Yakındaki Camiler*, *Ramazan akıllı sayaç* ve *kart paylaşımı*.
+7. **Taslak / İstişareye Açık:** *Uzaktan Duyuru & Tebrik Sistemi* (aşağıda Bölüm 8 — somutlaştıktan sonra merkezi `istisare` reposuna taşınacak).
+
+---
+
+## 8. Taslak İstişare: Uzaktan Duyuru & Tebrik Sistemi (Henüz Karara Bağlanmadı)
+
+> **Durum:** 🟡 **İstişareye Açık Taslak** — Netleştirilip somutlaştırılana kadar merkezi `istisare` reposuna aktarılmaz; yalnızca `M_HaydiNamaza` içinde değerlendirilir.
+
+- **Amaç:** Admin/web panelinden (`MSKLabsDesk` veya `AllApp`) Ramazan, Cuma, Bayram tebriği veya bilgilendirme duyuruları yayınlayıp **Mobile, Desktop ve Web** uygulamalarında belirlenen alan ve periyotlarla göstermek (güncelleme/reklam/ödeme mekanizması değildir).
+- **Önerilen Veri Akışı (`Free-First`):** Statik `announcements.json` (CDN / Cloudflare R2), istemcide `<= 5000ms` non-blocking arka plan kontrolü ve ağ yoksa sessiz atlama.
+- **Taslak Sözleşme Alanları:** `id`, `target_apps` (`["*"]` veya liste), `target_platforms` (`mobile`/`desktop`/`web`), `slot` (`banner`/`dialog`), `start_at`–`end_at`, `cooldown_hours`, `max_shows`, `dismissible: true`, `title`/`body` (`tr`, `en`, `ar`).
+- **İstişare Edilecek Açık Sorular:**
+  1. Duyurular uygulama içinde hangi yerleşimde (`ana sayfa üst banner`, `açılış diyaloğu`, `bildirim/kart`) gösterilecek?
+  2. Tekrar periyodu ve kapatma davranışı (*bir daha gösterme* vs *belirli süre sonra tekrar göster*) nasıl işleyecek?
+  3. Yayın kaynağı `MSKLabsDesk` paneli + `R2` mi yoksa `AllApp` statik JSON mu olacak?
+
+---
+
+## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
+
+> Tüm maddeler sırayla istişare edilip netleştirildikten sonra işaretlenebilir `tasks.md` maddelerine dönüştürülerek uygulamaya geçilecektir.
+
+### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
+- [ ] **1.1** Üst panel yapısındaki düzenlemeler
+- [ ] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler
+- [ ] **1.3** Ortadaki vakitlerin yayınlandığı vakitler yapısındaki düzenlemeler *(Ramazan akıllı sayaç dahil)*
+- [ ] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan vb.)*
+- [ ] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi
+- [ ] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(uygunluk istişaresi)*
+- [ ] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`)
+- [ ] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri
+- [ ] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi
+- [ ] **1.10** Özel gün ve geceler ile ilgili çalışma yapısı (`religious_days_YYYY.json` / kart)
+- [ ] **1.11** Yeni eklenecek yapıların sayfa altında uygun bir panel üzerine yerleştirilmesi
+- [ ] **1.12** Ayarlar Üst Dil Seçici (`TR/EN/AR` + `ElArabiye.svg`) & `Shared Settings v2` (akordeon + ortak bölümler)
+- [ ] **1.13** Çift Kanallı Güncelleme (`gp` vs `Direct/R2/GitHub`) & `Eco-SDK` (`haydi_namaza`, 7 gün)
+
+### Grup 2 — Eklenecek Yeni Modüller
+- [ ] **2.1** Kur'an-ı Kerim okuma yapısı *(R2 metin + meal + kaldığım yer/hatim)*
+- [ ] **2.2** Dualar modülü *(R2 On-Demand)*
+- [ ] **2.3** Tesbihler / Tesbihat & Zikirmatik
+- [ ] **2.4** Hicri Takvim & Dini Günler modülü
+- [ ] **2.5** Yakındaki Camiler
+- [ ] **2.6** Kaza takibi *(uygunluk & kapsam istişaresi)*
+- [ ] **2.7** İbadet veya tesbihat takibi / günlük amel takibi *(istişare)*
+
+### Grup 3 — Multiplatform & Veri Mimarisi
+- [ ] **3.1** `lib/core/platform/` soyutlama katmanı *(Android / iOS / Desktop yetenek farkları)*
+- [ ] **3.2** iOS kısıtları ve adaptasyonu *(64 bildirim limiti, 30 sn `.caf/.wav` ezan, `WidgetKit`, `AppDelegate`)*
+- [ ] **3.3** Masaüstü (`D_HaydiNamaza` / Flutter Desktop) pencere sınır koruması & ortak çatı
+
+### Grup 4 — Uzaktan Duyuru & Tebrik Sistemi (Tek Başlık)
+- [ ] **4.1** Admin/web paneli → statik JSON (`R2`/`AllApp`), `Mobile + Desktop + Web` yerleşim, periyot & kapatma kuralları
+
+### Grup 5 — Kılavuz, Temizlik & Google Play Yayın Aşaması
+- [ ] **5.1** `docs/kullanim_kilavuzu/{tr,en,ar}` + uygulama içi çevrimdışı yardım
+- [ ] **5.2** `gp` branch, keystore imzalama, kapalı test (`12+ kişi × 14 gün`) & AAB yayın süreci
 
 

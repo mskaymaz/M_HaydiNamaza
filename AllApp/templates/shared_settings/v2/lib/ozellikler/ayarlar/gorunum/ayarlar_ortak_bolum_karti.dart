@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:m_rekatsay/l10n/uygulama_yerellestirme.dart';
 
 import 'ayarlar_bilesenleri.dart';
 
@@ -51,24 +52,31 @@ class AyarlarOrtakBolumKarti extends StatelessWidget {
               child: Stack(
                 children: <Widget>[
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 25, right: 36),
-                      child: Text(
-                        baslik,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 20,
+                        end: 34,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          baslik,
+                          maxLines: 1,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                        ),
                       ),
                     ),
                   ),
                   if ((yardimMetni ?? '').trim().isNotEmpty)
-                    Positioned(
-                      right: -4,
+                    Positioned.directional(
+                      textDirection: Directionality.of(context),
+                      end: -4,
                       top: 2,
                       child: SizedBox(
                         width: 30,
@@ -76,7 +84,9 @@ class AyarlarOrtakBolumKarti extends StatelessWidget {
                         child: Center(
                           child: AciklamaDugmesi(
                             metin: yardimMetni!,
-                            tooltip: 'Yardım',
+                            tooltip:
+                                UygulamaYerellestirme.of(context)?.helpTooltip ??
+                                'Yardım',
                             iconData: Icons.info_outline_rounded,
                           ),
                         ),
@@ -98,3 +108,5 @@ class AyarlarOrtakBolumKarti extends StatelessWidget {
     );
   }
 }
+
+

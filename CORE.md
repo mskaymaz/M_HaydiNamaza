@@ -54,3 +54,10 @@ Besmele/
 
 Do not create new competing instruction folders unless explicitly requested.
 
+## Ecosystem & Data Contracts (IST-006 / 007 / 008 / 009)
+- **Unidirectional Flow (`IST-006`):** `avkat (ETL) -> AllApp (Static CDN) -> M_HaydiNamaza (Client)`. Client apps never call live Diyanet upstream APIs directly.
+- **Offline-First CDN (`IST-007`):** Remote catalog/manifest requests (`app_catalog.json`, `manifests/haydi_namaza.json`) use `<= 5000ms` non-blocking background timeouts and silently fall back to bundled local assets on failure.
+- **Prayer & Qibla (`IST-008`):** Quarterly (`q1..q4`) static JSON with Turkish canonical keys (`imsak`, `gunes`, `ogle`, `ikindi`, `aksam`, `yatsi`); Qibla rotation `(qiblaAngle - deviceHeading) % 360`; holy nights consumed from separate `religious_days_YYYY.json`.
+- **Source Transparency, Quotas & Integrity (`IST-009`):** `SourceQualityLevel` must be explicit (`unknown` blocks release; `calculated_fallback` shows calm deviation notice). Anonymous `UUID v4` installation identity enforces `1` main location, max `10` favorites, and max `30` unique location downloads/year. Daily content bundles must pass `manifest.json` SHA-256 verification.
+- **Shared Settings v2 & `ElArabiye.svg`:** Settings uses `AllApp/templates/shared_settings/v2/` (`Biz Kimiz / Hakkımızda` + `Bize Ulaşın`, `Destek Olabilirsiniz`, `Güncelleme ve Uygulama Bilgileri`, `Diğer Uygulamalarımız`) and a top flagless `TR / EN / AR` dropdown using `img/ElArabiye.svg`.
+

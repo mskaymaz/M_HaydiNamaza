@@ -67,3 +67,8 @@ This file is the only bootstrap file for AI coding assistants.
 
 ## Diyanet 2027+ Vakit, Kıble & Cloudflare R2 Veri Rehberi
 - 2027+ yıllık vakitler (Cloudflare R2 `media.msklabs.org` + yerel TR paketi) ve küresel kıble veri şeması için `docs/DIYANET_R2_VERI_MIMARISI.md` dosyasını okuyun.
+
+## IST-001 Anayasa Hizalaması (`Kategori Genel`)
+- **Ek Komut Sözlüğü:** `eko tek adım` (yalnızca tek madde), `eko token` (min araç, 2–5 satır çıktı), `banaver` (komutu kullanıcı çalıştırır), `temizle` (`IST-019`), `yedek` (`R.YYMMDD-HHMM`), `mola` (`STATE.md` + `CHANGELOG.md` güncelle).
+- **Cerrahi Müdahale & Maliyet:** `150` satırdan uzun dosyalarda yalnızca ilgili blok düzenlenir (`diff-only`); ana ekran/stüdyo üst tavanı `650` satırdır; tüm servis/paket seçimlerinde `Free-First` (sıfır maliyet) zorunludur.
+- **Çoklu Dil, Bayrak Yasağı & Ortak Ayarlar:** `TR / EN / AR` (`RTL`) zorunludur; bayrak emojisi ve ülke kodu yasaktır. Ayarlar üstünde `TR / EN / AR` açılır dil seçici + Arapça etiketi için `img/ElArabiye.svg` ve altta `AllApp/templates/shared_settings/v2/` 4 standart bölümü kullanılır.

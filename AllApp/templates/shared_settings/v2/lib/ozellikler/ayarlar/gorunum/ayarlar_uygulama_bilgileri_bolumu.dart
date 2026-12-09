@@ -1,11 +1,12 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:m_rekatsay/l10n/uygulama_yerellestirme.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../ortak/servisler/guncelleme_servisi.dart';
 import '../../../uygulama/uygulama_yapilandirmasi.dart';
+import '../../ortak/servisler/guncelleme_servisi.dart';
 import 'ayarlar_bilesenleri.dart';
 import 'ayarlar_ortak_bolum_karti.dart';
 
@@ -19,169 +20,195 @@ class AyarlarUygulamaBilgileriBolumu extends StatefulWidget {
 
 class _AyarlarUygulamaBilgileriBolumuState
     extends State<AyarlarUygulamaBilgileriBolumu> {
-  late final Future<PackageInfo> _paketBilgisiGelecegi;
+  static const String _varsayilanSurumTarihi = '26.11.2026';
+
   final GuncellemeServisi _guncellemeServisi = GuncellemeServisi();
-  bool _guncellemeKontrolEdiliyor = false;
+  String _mevcutSurum = '1.0.0';
+  GuncellemeBilgisi? _guncelleme;
+  bool _kontrolEdiliyor = true;
 
   @override
   void initState() {
     super.initState();
-    _paketBilgisiGelecegi = PackageInfo.fromPlatform();
+    unawaited(_surumVeGuncellemeYukle());
+  }
+
+  Future<void> _surumVeGuncellemeYukle() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      final guncelleme = await _guncellemeServisi.guncellemeKontrolEt();
+      if (!mounted) return;
+      setState(() {
+        _mevcutSurum = info.version;
+        _guncelleme = guncelleme;
+        _kontrolEdiliyor = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _kontrolEdiliyor = false);
+    }
+  }
+
+  Future<void> _baglantiAc(BuildContext context, Uri url) async {
+    final y = UygulamaYerellestirme.of(context)!;
+    final acildi = await launchUrl(url, mode: LaunchMode.externalApplication);
+    if (!acildi && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(y.linkOpenError)),
+      );
+    }
+  }
+
+  Future<void> _uygulamaSayfasinaGit(BuildContext context) async {
+    final dilKodu = Localizations.localeOf(context).languageCode;
+    final url = UygulamaYapilandirmasi.dilliWebBaglantisi(
+      UygulamaYapilandirmasi.uygulamaBilgisiWebTabanBaglantisi,
+      dilKodu,
+    );
+    await _baglantiAc(context, url);
   }
 
   @override
   Widget build(BuildContext context) {
+    final y = UygulamaYerellestirme.of(context)!;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final String gosterilenTarih =
+        (_guncelleme?.updatedAt.isNotEmpty ?? false)
+            ? _guncelleme!.updatedAt
+            : _varsayilanSurumTarihi;
+
     return AyarlarOrtakBolumKarti(
-      baslik: 'Uygulama Bilgileri ve Güncelleme',
+      baslik: y.appInfoAndUpdateTitle,
       baslikRengi: akordeonBaslikUygulamaBilgi,
-      yardimMetni:
-          'Bu bölüm uygulama adı, sürüm bilgisi, dağıtım kanalı ve güncelleme kontrolünü gösterir. Güncelleme bilgisi AllApp public dağıtım yapısından okunur.',
-      cocuk: FutureBuilder<PackageInfo>(
-        future: _paketBilgisiGelecegi,
-        builder: (
-          BuildContext context,
-          AsyncSnapshot<PackageInfo> snapshot,
-        ) {
-          final bilgi = snapshot.data;
-          final surum = bilgi == null
-              ? 'Bilinmiyor'
-              : '${bilgi.version} (${bilgi.buildNumber})';
-          final releaseEtiketi = UygulamaYapilandirmasi.surumEtiketi;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              const SizedBox(height: 15),
-              Padding(
-                padding: const EdgeInsets.only(left: 25),
-                child: Text(
-                  'Teknik Bilgiler',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
-                ),
+      cocuk: Container(
+        color: akordeonIcerikYuzeyi,
+        padding: const EdgeInsets.fromLTRB(25, 20, 25, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEFE8DB),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFDCCEB8)),
               ),
-              const SizedBox(height: 10),
-              _bilgiSatiri('Uygulama', UygulamaYapilandirmasi.uygulamaAdi),
-              _bilgiSatiri('Sürüm', surum),
-              _bilgiSatiri('Release', releaseEtiketi),
-              _bilgiSatiri('Dağıtım Kanalı', UygulamaYapilandirmasi.dagitimKanali),
-              const SizedBox(height: 12),
-              FractionallySizedBox(
-                widthFactor: 0.7,
-                child: FilledButton.icon(
-                  onPressed: _guncellemeKontrolEdiliyor
-                      ? null
-                      : () => unawaited(_guncellemeleriKontrolEt(context)),
-                  icon: _guncellemeKontrolEdiliyor
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.system_update_alt_rounded),
-                  label: Text(
-                    _guncellemeKontrolEdiliyor
-                        ? 'Kontrol Ediliyor...'
-                        : 'Güncellemeleri Kontrol Et',
+              child: Row(
+                children: <Widget>[
+                  const Icon(
+                    Icons.verified_outlined,
+                    size: 18,
+                    color: Color(0xFF4A3B5C),
                   ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'RekatSay v$_mevcutSurum • $gosterilenTarih',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF33293F),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_kontrolEdiliyor)
+              Text(
+                y.checkingUpdateMessage,
+                textAlign: isRtl ? TextAlign.right : TextAlign.left,
+                style: Theme.of(context).textTheme.bodyMedium,
+              )
+            else if (_guncelleme != null) ...<Widget>[
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFDCFCE7),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFF16A34A)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    Text(
+                      '${y.updateAvailableMessage}: v${_guncelleme!.version}',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF14532D),
+                      ),
+                    ),
+                    if (_guncelleme!.notes.isNotEmpty) ...<Widget>[
+                      const SizedBox(height: 4),
+                      Text(
+                        _guncelleme!.notes,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF166534),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: () {
+                        final uri = Uri.tryParse(_guncelleme!.url);
+                        if (uri != null) {
+                          _baglantiAc(context, uri);
+                        }
+                      },
+                      icon: const Icon(Icons.download_rounded, size: 20),
+                      label: Text(y.downloadUpdateAction),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF15803D),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 15),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  Future<void> _guncellemeleriKontrolEt(BuildContext context) async {
-    final mesajYonetici = ScaffoldMessenger.maybeOf(context);
-    if (_guncellemeKontrolEdiliyor) {
-      return;
-    }
-
-    setState(() {
-      _guncellemeKontrolEdiliyor = true;
-    });
-
-    mesajYonetici?.hideCurrentSnackBar();
-    mesajYonetici?.showSnackBar(
-      const SnackBar(content: Text('Güncellemeler kontrol ediliyor...')),
-    );
-
-    try {
-      final yerelPaket = await PackageInfo.fromPlatform();
-      final guncelleme = await _guncellemeServisi.guncellemeKontrolEt();
-      if (!context.mounted) {
-        return;
-      }
-
-      mesajYonetici?.hideCurrentSnackBar();
-      if (guncelleme == null) {
-        mesajYonetici?.showSnackBar(
-          const SnackBar(content: Text('Yeni sürüm bulunamadı.')),
-        );
-        return;
-      }
-
-      final guncellemeBaglantisi = Uri.tryParse(guncelleme.url.trim());
-      if (guncellemeBaglantisi == null) {
-        return;
-      }
-
-      final onay = await showDialog<bool>(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: const Text('Yeni Sürüm Hazır'),
-            content: Text(
-              'Mevcut sürüm: ${yerelPaket.version} (${yerelPaket.buildNumber})\n'
-              'Yeni sürüm: ${guncelleme.version} (${guncelleme.buildNumber})\n\n'
-              '${guncelleme.forceUpdate ? 'Bu güncelleme önerilir.' : 'İsterseniz şimdi güncelleyebilirsiniz.'}'
-              '${guncelleme.notes.isEmpty ? '' : '\n\nNotlar: ${guncelleme.notes}'}',
+            ] else
+              Text(
+                y.updateUpToDateMessage,
+                textAlign: isRtl ? TextAlign.right : TextAlign.left,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF2E7D32),
+                    ),
+              ),
+            const SizedBox(height: 14),
+            Text(
+              y.appInfoAndUpdateNote,
+              textAlign: isRtl ? TextAlign.right : TextAlign.left,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.6,
+                    fontSize: 15,
+                  ),
             ),
-            actions: <Widget>[
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Daha Sonra'),
+            const SizedBox(height: 18),
+            FilledButton.icon(
+              onPressed: () => _uygulamaSayfasinaGit(context),
+              icon: const Icon(Icons.info_outline_rounded, size: 20),
+              label: Text(y.appInfoButtonLabel),
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF6C4F85),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
-              FilledButton(
-                onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Güncelle'),
-              ),
-            ],
-          );
-        },
-      );
-
-      if (onay != true || !context.mounted) {
-        return;
-      }
-
-      await launchUrl(
-        guncellemeBaglantisi,
-        mode: LaunchMode.externalApplication,
-      );
-    } catch (_) {
-      // Sessiz hata yonetimi: kullaniciya acik hata gostermiyoruz.
-      return;
-    } finally {
-      if (mounted) {
-        setState(() {
-          _guncellemeKontrolEdiliyor = false;
-        });
-      }
-    }
-  }
-
-  Widget _bilgiSatiri(String etiket, String deger) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 2),
-      child: Row(
-        children: <Widget>[
-          Expanded(child: Text(etiket)),
-          Text(deger),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

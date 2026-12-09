@@ -4,12 +4,17 @@ Bu sürüm, MSK Labs uygulamalarında kullanılacak ortak ayarlar sözleşmesini
 
 ## Standart bölümler
 
-1. Hakkımızda
-2. Uygulama Bilgileri ve Güncelleme
-3. Uygulamalarımız
-4. Destek Olabilirsiniz
+1. Biz Kimiz / Hakkımızda *(Bize Ulaşın iletişim kartı bu bölümün içindedir)*
+2. Destek Olabilirsiniz
+3. Güncelleme ve Uygulama Bilgileri
+4. Diğer Uygulamalarımız / Uygulamalarımız
 
-`Bize Ulaşın`, Hakkımızda bölümünün içindeki iletişim kartıdır. Böylece dört ana bölüm bütün uygulamalarda aynı kalır; uygulamaya özgü destek davranışı ise config veya uygulama uzantısı olarak tanımlanır.
+`Bize Ulaşın`, Biz Kimiz / Hakkımızda bölümünün içindeki iletişim kartıdır. Böylece dört ana bölüm bütün uygulamalarda aynı kalır; uygulamaya özgü destek davranışı ise config veya uygulama uzantısı olarak tanımlanır.
+
+## Üst Dil Seçici (`TR / EN / AR`) ve `ElArabiye.svg`
+
+- Global sürümlerde Ayarlar ekranının en üstünde bayraksız, açılır liste (dropdown) şeklinde `TR / EN / AR` dil seçici bulunur.
+- Arapça (`AR`) seçeneği için standart **`assets/images/ElArabiye.svg`** varlığı kullanılır (düz metin yerine vektör etiketle tutarlı görünüm sağlanır).
 
 ## Klasör sözleşmesi
 

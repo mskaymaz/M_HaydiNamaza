@@ -1,6 +1,6 @@
 # STATE.md
 
-last_update: 2026-12-08
+last_update: 2026-12-09
 project: M_HaydiNamaza
 status: main_and_flu_merged_with_istisare
 active_phase: flutter_dart_migration_and_multiplatform_prep
@@ -26,7 +26,9 @@ next_step:
 - Local approved counts after 2026-06-09 Esma/Sifat import: `ayah=1438`, `hadith=438`, `esma/sifat=381` (`esma=99`, `sifat=282`); AllApp publish artifacts were pushed on 2026-06-11.
 - Shared settings alignment completed on 2026-07-14: AllApp v2 now documents the four-section contract, current catalog/manifest/config schemas, examples, and v1 is marked legacy. Haydi Namaza uses the config-driven support action and local update-manifest fallback.
 
-## IST-001 Denetim Hatırlatıcısı (27.11.2026)
+## IST-001 Denetim Hatırlatıcısı (09.12.2026)
 > Yeni oturumda çalışmaya başlandığında önce aşağıdaki eksikler `IST-001` (`D:\Code\mskaymaz\istisare\istisareler\001-uygulama-anayasasi-ve-repo-mimarisi.md`) doğrultusunda ele alınır:
+- [x] Kök SSOT belgesi `tasks.md` eklendi; `AGENTS.md`, `CORE.md`, `AllApp/templates/shared_settings/v2/` ve `img/ElArabiye.svg` hizalandı.
+- [ ] Ayarlar üstü `TR / EN / AR` açılır dil seçici + `img/ElArabiye.svg` ve `Shared Settings v2` UI doğrulaması yapılacak.
 - [ ] Kodda `Eco-SDK` (`eco_device_id` + 7 günlük `/api/v1/telemetry/heartbeat`) entegrasyonu yapılacak.
-- [ ] Eksik SSOT belgesi `tasks.md` eklenecek; `docs/kullanim_kilavuzu/{tr,en,ar}` + uygulama içi yardım doğrulanacak.
+- [ ] `docs/kullanim_kilavuzu/{tr,en,ar}` + uygulama içi yardım doğrulanacak.

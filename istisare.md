@@ -141,13 +141,37 @@ Tarih: 2026-12-08
 
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
-> Tüm maddeler sırayla istişare edilip netleştirildikten sonra işaretlenebilir `tasks.md` maddelerine dönüştürülerek uygulamaya geçilecektir.
+> **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
+> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.4 tamamlandı**; yeni oturumda **Madde 1.5 (`Günlük bilgi yapısı & R2 SHA-256 geçişi`)** ile devam edilecek.
+
+### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
+- [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
+- [ ] **1.1.b** Üst panel, vakitler paneli ve günlük bilgi kartı dahil tüm ana kartların köşe yuvarlatması günlük bilgi kartının köşe yuvarlatmasıyla eşitlenecek.
+- [ ] **1.1.c** 3 Kerahat vakti (Güneş sonrası, Öğle/İstiva öncesi, Akşam/İsfirar öncesi) için ayrı ayrı süre ayarı (`varsayılan: 45 dk`; hızlı seçim `25 / 45 dk` veya serbest dakika) sunulacak.
+- [ ] **1.1.d** Kerahat aktifken geri sayım sayacı turuncu/kehribar (`#FF9800` / `#FFB300`) rengine dönecek.
+- [ ] **1.1.e** Dil yönüne göre kayan `"KERAHAT VAKTİDİR"` yazısı eklenecek (`TR/EN`: sağdan sola, `AR`: soldan sağa).
+- [ ] **1.1.f** Kayan yazı desteklenmeyen alanlarda (veya tercihen) belirli aralıkla görünüp kaybolan (yanıp sönen) uyarı kullanılacak ve kullanıcı ayarlardan sıklığı değiştirebilecek.
+- [ ] **1.2.a** Android widget'larında da kerahat renk değişimi + kayan yazı uygulanacak; iOS `WidgetKit`'te OS kısıtı nedeniyle renk değişimi + sabit vurgulu uyarı etiketi gösterilecek.
+
+### Grup 1 — Madde 1.3 & 1.4 Kararları (Orta Vakitler Paneli, Ayarlar & Nafile Vakitler)
+- [ ] **1.3.a** Ana vakit listesinde iki vakit satırı arasındaki boşluk üstten `2–3 px`, alttan `2–3 px` olacak şekilde daraltılacak.
+- [ ] **1.3.b** Vakitler panelinin dikey yüksekliği yalnızca 6 sabit vaktin sığacağı boyuta ayarlanacak *(ek/nafile vakitler kaydırılarak görülür)*.
+- [ ] **1.3.c** Vakitler panelinde sağdan sola / soldan sağa kaydırmayla 7 günlük vakit geçişi aynen korunacak.
+- [ ] **1.3.d** Vakitler paneli üstündeki tarih bandı yatay kaydırıldığında `Hicri / Miladi` ↔ `Miladi / Hicri` sırası değişecek ve tercih kalıcı olarak saklanacak.
+- [ ] **1.3.e** Her vakit satırının sağında o vakit için aktif ayarların (Hatırlatma/Ses, Titreşim, Ezan, Sessiz Kal) `%50–60` küçültülmüş soluk ikonları gösterilecek *(sessiz + titreşim açık seçilse bile sessiz ikonu görünür)*.
+- [ ] **1.3.f** Haftalık / 30 günlük / Tarih aralığı vakitler tablosu, ana ekranda yer kaplamayacak şekilde vakitler paneli tarih bandının sağ köşesine yerleştirilen **Takvim/Tablo ikonu** ile ayrı pencere/alt sayfa olarak açılacak.
+- [ ] **1.3.g** Tablo penceresinde **"Nafile vakitler dahil"** seçeneği bulunacak (her gün için otomatik hesaplanır); kullanıcı tabloyu **Dikey** (günler solda) veya **Yatay** (günler üstte) düzende **PDF** olarak kaydedip paylaşabilecek.
+- [ ] **1.4.a** Tek kartlı Vakit Ayarları penceresi: en üstte açılır vakit seçici (6 sabit + nafile vakitler) ve yanında `+` Vakit Ekle butonu olacak.
+- [ ] **1.4.b** Ayar penceresinde saat yazısı vakit ismi boyutuna küçültülecek, Ses ve Titreşim yan yana konacak, Ezan için net çağrışımlı yeni ikon kullanılacak.
+- [ ] **1.4.c** Namazda Sessiz Kal (*Sessiz*, *Titreşimi de kapat*, *Ezandan X dk önce / Y dk süre*) aynı ayar kartına entegre edilecek; en altta **"Tüm vakitlere uygula"** butonu bulunacak.
+- [ ] **1.4.d** Nafile/ek vakit kurallarına `betweenPrayers` (iki vakit arası) eklenecek; hazır şablonlar (*Teheccüd: İmsak -45 dk*, *İşrak: Güneş +45 dk*, *Kuşluk/Duha: Güneş–Öğle arası*, *Evvabin: Akşam +15 dk* + *Özel Vakit*) kullanıcı tarafından sonradan düzenlenebilir olacak.
+- [ ] **1.4.e** Uçak modu OS kısıtı nedeniyle otomatik yapılmayacak; Android'de DND ile ses+titreşim kapatılıp süre bitince eski ayarlara otomatik dönülecek, iOS'ta bu seçenek gizlenip Focus/Kestirmeler rehberi sunulacak.
 
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
-- [ ] **1.1** Üst panel yapısındaki düzenlemeler
-- [ ] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler
-- [ ] **1.3** Ortadaki vakitlerin yayınlandığı vakitler yapısındaki düzenlemeler *(Ramazan akıllı sayaç dahil)*
-- [ ] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan vb.)*
+- [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
+- [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
+- [x] **1.3** Ortadaki vakitlerin yayınlandığı vakitler yapısındaki düzenlemeler *(Ramazan akıllı sayaç dahil — kararlaştırıldı)*
+- [x] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan/nafile vb. — kararlaştırıldı)*
 - [ ] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi *(Not: Orijinal Arapça metin + kullanıcının seçtiği arayüz dili `TR/EN` birlikte gösterilir; `AR` seçiliyse tekrarsız tek Arapça metin sunulur; opsiyonel "Arapça metni göster/gizle" ayarı değerlendirilecek)*
 - [ ] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(uygunluk istişaresi)*
 - [ ] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`)

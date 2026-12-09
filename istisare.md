@@ -148,7 +148,7 @@ Tarih: 2026-12-08
 - [ ] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler
 - [ ] **1.3** Ortadaki vakitlerin yayınlandığı vakitler yapısındaki düzenlemeler *(Ramazan akıllı sayaç dahil)*
 - [ ] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan vb.)*
-- [ ] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi
+- [ ] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi *(Not: Orijinal Arapça metin + kullanıcının seçtiği arayüz dili `TR/EN` birlikte gösterilir; `AR` seçiliyse tekrarsız tek Arapça metin sunulur; opsiyonel "Arapça metni göster/gizle" ayarı değerlendirilecek)*
 - [ ] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(uygunluk istişaresi)*
 - [ ] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`)
 - [ ] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri

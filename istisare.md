@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.4 tamamlandı**; yeni oturumda **Madde 1.5 (`Günlük bilgi yapısı & R2 SHA-256 geçişi`)** ile devam edilecek.
+> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.6 tamamlandı**.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -166,14 +166,27 @@ Tarih: 2026-12-08
 - [ ] **1.4.c** Namazda Sessiz Kal (*Sessiz*, *Titreşimi de kapat*, *Ezandan X dk önce / Y dk süre*) aynı ayar kartına entegre edilecek; en altta **"Tüm vakitlere uygula"** butonu bulunacak.
 - [ ] **1.4.d** Nafile/ek vakit kurallarına `betweenPrayers` (iki vakit arası) eklenecek; hazır şablonlar (*Teheccüd: İmsak -45 dk*, *İşrak: Güneş +45 dk*, *Kuşluk/Duha: Güneş–Öğle arası*, *Evvabin: Akşam +15 dk* + *Özel Vakit*) kullanıcı tarafından sonradan düzenlenebilir olacak.
 - [ ] **1.4.e** Uçak modu OS kısıtı nedeniyle otomatik yapılmayacak; Android'de DND ile ses+titreşim kapatılıp süre bitince eski ayarlara otomatik dönülecek, iOS'ta bu seçenek gizlenip Focus/Kestirmeler rehberi sunulacak.
+- [ ] **1.4.f** Önceden hatırlatma açıldığında dakika seçiminin altında *"TTS Metni"* alanı (`TR/EN/AR` varsayılan `{vakit}`/`{dk}` şablonlu, düzenlenebilir, `▶` önizlemeli ve *"Tüm vakitlere uygula"* destekli) açılacak; Android'de arka plan TTS, iOS'ta ön plan TTS veya kısa `.caf/.wav` bildirim sesi kullanılacak.
+- [ ] **1.4.g** Diğer vakit ayarları gibi kullanıcı tarafından açılıp kapatılabilen *"Görsel Uyarı"* seçeneği eklenecek: gösterilecek uyarı metnini kullanıcı belirleyebilecek; kayan yazı, renk/banner vurgusu ve destekleyen cihazlarda flaş atma gibi görsel uyarı türleri sunulacak *(UI yerleşimi ilgili aşamada netleştirilecek)*.
+
+### Grup 1 — Madde 1.5 Kararları (Günlük Bilgi Kartı & R2 SHA-256)
+- [ ] **1.5.a** Kart üstü dil butonları: uygulama dili `TR` ise `2` buton (`TR` | `AR`), `EN` ise `2` buton (`EN` | `AR`), `AR` seçiliyse **tek buton (`AR`)** olacak; seçilen butonun metni gösterilecek.
+- [ ] **1.5.b** Kart üzerindeki yenile butonu kaldırılacak; üst başlık yanındaki içerik yardım ikonu `3-4 px` aşağıya alınacak ve TTS sesli okuma ikonu üst başlık satırına taşınacak.
+- [ ] **1.5.c** Besmele hizasında soldan sağa `[<] (10 px) [(i)] — Besmele — [Share] (10 px) [>]` simetrik düzeni kurulacak; `<` ve `>` yuvarlak geçiş butonları kaydırma ile aynı işlevi görecek, `(i)` solda ve `Share` sağda sabit kalacak.
+- [ ] **1.5.d** Mevcut yazı boyutları ve uzun metinlerdeki kart içi kaydırma yapısı korunacak; TTS için `tr-TR`, `en-US/GB` ve Fasih Arapça (`ar-SA`/`ar-001`) dillerinde erkek sesi önceliklendirilecek.
+- [ ] **1.5.e** Günlük bilgi verileri ilk açılışta gömülü paketten okunacak; arka planda R2 `manifest.json` üzerinden SHA-256 doğrulamalı güncelleme yapılacak (hata halinde yerel pakette kalınır).
+
+### Grup 1 — Madde 1.6 Kararları (Sosyal Medya Paylaşımı)
+- [ ] **1.6.a** Günlük bilgi kartı (Ayet/Hadis/Esma metni + altındaki mevcut kaynak/temel bilgi yapısı) şık bir görsel kart olarak paylaşılacak; Besmele satırında sağ geçiş butonunun `10 px` solundaki `Share` ikonuyla sistem paylaşım penceresi açılacak.
+- [ ] **1.6.b** Paylaşımda görsel kartla birlikte kısa paylaşım metni gönderilecek; metinde **Haydi Namaza** indirme/tanıtım ve **MSKLabs Uygulamalar Vitrini** için iki tıklanabilir kısa link yer alacak *(görsel üzerinde QR kod / şık marka rozeti alternatifi yapım aşamasında detaylandırılacak)*.
 
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
 - [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
 - [x] **1.3** Ortadaki vakitlerin yayınlandığı vakitler yapısındaki düzenlemeler *(Ramazan akıllı sayaç dahil — kararlaştırıldı)*
 - [x] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan/nafile vb. — kararlaştırıldı)*
-- [ ] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi *(Not: Orijinal Arapça metin + kullanıcının seçtiği arayüz dili `TR/EN` birlikte gösterilir; `AR` seçiliyse tekrarsız tek Arapça metin sunulur; opsiyonel "Arapça metni göster/gizle" ayarı değerlendirilecek)*
-- [ ] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(uygunluk istişaresi)*
+- [x] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi *(kararlaştırıldı)*
+- [x] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(kararlaştırıldı)*
 - [ ] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`)
 - [ ] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri
 - [ ] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi

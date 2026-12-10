@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.6 tamamlandı**.
+> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.8 tamamlandı**.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -180,6 +180,16 @@ Tarih: 2026-12-08
 - [ ] **1.6.a** Günlük bilgi kartı (Ayet/Hadis/Esma metni + altındaki mevcut kaynak/temel bilgi yapısı) şık bir görsel kart olarak paylaşılacak; Besmele satırında sağ geçiş butonunun `10 px` solundaki `Share` ikonuyla sistem paylaşım penceresi açılacak.
 - [ ] **1.6.b** Paylaşımda görsel kartla birlikte kısa paylaşım metni gönderilecek; metinde **Haydi Namaza** indirme/tanıtım ve **MSKLabs Uygulamalar Vitrini** için iki tıklanabilir kısa link yer alacak *(görsel üzerinde QR kod / şık marka rozeti alternatifi yapım aşamasında detaylandırılacak)*.
 
+### Grup 1 — Madde 1.7 Kararları (Vakit Kaynak Önceliği & R2 Fallback)
+- [ ] **1.7.a** `Diyanet` yönteminde vakitler şu kesin sırayla çözülecek: (1) **Yerel TR Paketi** (`assets/data/prayer/diyanet/<yıl>/`), (2) **Cloudflare R2 CDN** (`https://media.msklabs.org/prayer/<yıl>/cities/<cityId>.json`), (3) **imsakiyem** (`ezanvakti.imsakiyem.com`), (4) **Aladhan** veya cihaz içi **PrayerEngine** (`IST-009` kaynak/sapma bildirimiyle).
+- [ ] **1.7.b** İstemci canlı Diyanet API'sini doğrudan çağırmayacak (`IST-006`); R2 öncelikli akışta kısa timeout sonrası sıradaki yedeğe sessiz geçiş yapılacak.
+
+### Grup 1 — Madde 1.8 Kararları (Yıllık Önbellek, Çevrimdışı Tampon & Konum Kotası)
+- [ ] **1.8.a** R2 (`~23 KB/yıl`) ve yerel TR paketi tek seferde **yıllık** önbelleğe alınacak; 7 günlük yatay kaydırma ile takvim ikonundaki `7 / 15 / 30 gün` ve geniş tarih aralığı tabloları ek ağ isteği olmadan yerelden beslenecek *(yıl taşmasında diğer yılın dosyası da tek seferde çekilip önbelleğe eklenir)*.
+- [ ] **1.8.b** R2 dışı yedek kaynak (`imsakiyem` / `Aladhan`) devredeyken **30 günlük** tampon önbellek tutulacak ve kalan gün `7`'nin altına düştüğünde arka planda yenilenecek; sistem bildirimleri OS sınırları gereği **7–10 günlük** kayan pencereyle kurulacak.
+- [ ] **1.8.c** `UUID v4` kurulum kimliğiyle `1` ana konum, en fazla `10` favori konum ve yıllık en fazla **`50` benzersiz konum** indirme kotası uygulanacak *(`CORE.md` `IST-009` notu `50` olarak hizalanacak)*.
+- [ ] **1.8.d** Konum indirmeleri tekil/sıralı (`1–2` eşzamanlı istek + kısa debounce) yapılacak; ek günlük/haftalık indirme kotası konulmayacak.
+
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
 - [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
@@ -187,8 +197,8 @@ Tarih: 2026-12-08
 - [x] **1.4** Vakitler yapısındaki ayarlar kısmı ile ilgili düzenlemeler *(hatırlatma/sessiz/ezan/nafile vb. — kararlaştırıldı)*
 - [x] **1.5** Günlük bilgi (Ayet/Hadis/Esma-Sıfat) yapısındaki düzenlemeler & R2 (SHA-256) geçişi *(kararlaştırıldı)*
 - [x] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(kararlaştırıldı)*
-- [ ] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`)
-- [ ] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri
+- [x] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`) *(kararlaştırıldı)*
+- [x] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri *(kararlaştırıldı)*
 - [ ] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi
 - [ ] **1.10** Özel gün ve geceler ile ilgili çalışma yapısı (`religious_days_YYYY.json` / kart)
 - [ ] **1.11** Yeni eklenecek yapıların sayfa altında uygun bir panel üzerine yerleştirilmesi

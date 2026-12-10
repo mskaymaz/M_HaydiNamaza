@@ -1,6 +1,6 @@
 # STATE.md
 
-last_update: 2026-12-09
+last_update: 2026-12-10
 project: M_HaydiNamaza
 status: main_and_flu_merged_with_istisare
 active_phase: flutter_dart_migration_and_multiplatform_prep
@@ -8,7 +8,7 @@ active_task: TASKS_FLU-phase-8-google-play-prep-and-release
 blockers: []
 next_step:
   - `main` and `flu` branches merged cleanly (`Phase 1-7` + `2027 TR/R2` + `8608 Qibla`).
-  - Roadmap tracked in `Besmele/TASKS_FLU.md` and multiplatform consultation notes in `istisare.md` (Grup 1 Madde 1.1–1.6 tamamlandı; sıradaki: Madde 1.7).
+  - Roadmap tracked in `Besmele/TASKS_FLU.md` and multiplatform consultation notes in `istisare.md` (Grup 1 Madde 1.1–1.8 tamamlandı; sıradaki: Madde 1.9).
   - Step 8: Create `gp` branch for Google Play signing, store URLs, and AAB release (TASK 8.1 - 8.5).
 
 ## Current known status

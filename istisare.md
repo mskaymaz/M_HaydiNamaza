@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.9 tamamlandı**.
+> **Aktif İstişare Noktası:** Grup 2 — Madde **2.1–2.4 tamamlandı**; **2.5 (Yakındaki Camiler)** taslak seçenekleri (`A / B / C`) kaydedildi, karar sonraki oturumda verilecek *(2026-12-10 21:29 — ev)*.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -195,6 +195,63 @@ Tarih: 2026-12-08
 - [ ] **1.9.b** Diyanet Hicri ay adları (`1..12`) uygulama diline (`TR / EN / AR`) göre gösterilecek.
 - [ ] **1.9.c** `_toHijri` algoritmik hesabı (`2026`'da 256, `2027`'de 90 gün sapma) birincil akıştan kaldırılıp yalnızca Diyanet verisi bulunmayan uzak/geçmiş yıllar için son çare yedeği olarak bırakılacak.
 
+### Grup 1 — Madde 1.10 Kararları (Özel Gün ve Geceler)
+- [ ] **1.10.a** Veri kaynağı olarak `Avkat` → gömülü `assets/data/religious_days/religious_days_YYYY.json` + Cloudflare R2 (`religious_days_YYYY.json`) akışı kullanılacak; kurulum/ilk veri çekiminde ve yıl geçişinde cihaza önbelleklenecek.
+- [ ] **1.10.b** Özel gün/gece notu, günlük bilgi kartının üst kenarında mevcut Ayet/Hadis/Esma düzenini ve kontrollerini bozmayan ince, sade bir şerit olarak yalnızca aktif/yaklaşan gün penceresinde görünecek.
+- [ ] **1.10.c** Ayarlarda varsayılan **`2 gün önce`** olan hatırlatma penceresi kullanıcı tarafından `0–7 gün` arasında ileri/geri ayarlanabilecek veya tamamen kapatılabilecek.
+- [ ] **1.10.d** Gösterilen gün adı ve kısa anlaşılır not `TR / EN / AR` dillerinde yayınlanacak.
+
+### Grup 1 — Madde 1.11 Kararları (Sayfa Altı Sabit Bar & Modül Yerleşimi)
+- [ ] **1.11.a** Ana sayfa altında ince, çok kaba olmayan, devamlı görünür sabit alt bar yer alacak *(Masaüstünde sol yan menü/sekme olarak karşılık bulur)*.
+- [ ] **1.11.b** Ortada sabit ve dikkat çekici **Ana Sayfa** ikonu bulunacak; solunda `3`, sağında `3` olacak şekilde **sabit `7` ikon** tek satırda (kaydırmasız) yerleşecek *(dar ekranlarda taşma olursa yatay kaydırma yedeği devrede kalır)*.
+- [ ] **1.11.c** Yan ikon modülleri (`6` adet): **Kur'an-ı Kerim**, **Dualar & Tesbihat** *(dua eden el + tesbih entegre ikonu, iki yapı bir arada)*, **Dini & Resmi Günler Takvimi**, **Kaza & İbadet Takibi** *(2.6 + 2.7 birleşik: geçmiş + günlük kılınan/kazaya kalan)*, **Yakındaki Camiler** ve **Kıble** *(Kıble üst bardan alt bara taşınır; Ayarlar üst barda kalır)*.
+- [ ] **1.11.d** Kullanıcı Ayarlar ekranından alt bardaki yan modül ikonlarının diziliş sırasını kendi isteğine göre düzenleyebilecek.
+
+### Grup 1 — Madde 1.12 Kararları (Ayarlar Üst Dil Seçici & Shared Settings v2)
+- [ ] **1.12.a** Ayarlar en üstünde bayraksız `TR / EN / AR` açılır dil seçici (`AR` etiketi `img/ElArabiye.svg`) yer alacak *(görsel tasarımı yapım aşamasında özenle detaylandırılacak)*.
+- [ ] **1.12.b** Orta bölümde uygulamaya özel ayarlar (Vakit/Bildirim, Kerahat süreleri, Alt Bar ikon sıralama, Özel Gün penceresi ve **Görsel Uyarı / TTS okuma metni şablonları**) akordeon gruplar halinde toplanacak; vakit kartında ise sade **Aç/Kapa + `⚙ Özelleştir`** kısayolu bulunarak ilgili ayara doğrudan atlanacak *(yapım aşamasında detaylandırılacak)*.
+- [ ] **1.12.c** En altta `AllApp v2` 4 standart bölüm (*Biz Kimiz / Bize Ulaşın*, *Destek Olabilirsiniz*, *Güncelleme ve Uygulama Bilgileri*, *Diğer Uygulamalarımız*) akordeon yapıda yer alacak.
+
+### Grup 1 — Madde 1.13 Kararları (Çift Kanallı Güncelleme & Eco-SDK)
+- [ ] **1.13.a** Güncelleme kontrolü derleme kanalı bayrağıyla (`store` vs `direct`) ayrışacak: `gp`/App Store sürümü mağaza sayfasına, `Direct` sürümü ise R2 / `MSKLabsApps` GitHub Release indirmesine yönlenecek.
+- [ ] **1.13.b** `Eco-SDK` (`haydi_namaza`) `IST-017` kuralına göre açılışta `launch_count` biriktirip ilk/yeniden kurulumda, sürüm değişiminde ve `7` günde `1` heartbeat gönderecek *(kapanışta gönderim ve ayarlarda opt-out anahtarı yok)*.
+
+### Grup 2 — Madde 2.1 Kararları (Kur'an-ı Kerim Okuma & Tilavet)
+- [ ] **2.1.a** Meal ve tefsir yer almayacak; yalnızca R2'dan tek seferde indirilen hafif çevrimdışı Arapça Kur'an metni (`~1–2 MB`) kullanılacak.
+- [ ] **2.1.b** Yatay ve dikey yönelim ile iki parmakla büyütme/küçültme (`pinch-to-zoom`) desteklenecek *(aynı okuma/yakınlaştırma yapısı Dualar & Tesbihat'ta da kullanılacak)*.
+- [ ] **2.1.c** **Cüzler**, **Sureler** ve **sınırsız çoklu "Kaldığım Yer / Sık Okunanlar"** listeleri (*Yasin, Nebe, Mülk, Vakıa* vb.) bulunacak; kullanıcı **ayet numarasına/sonuna dokunarak ayet bazlı işaretleme** yapabilecek.
+- [ ] **2.1.d** Ücretsiz/açık erişimli ayet-bazlı (`sure_ayet.mp3`, `EveryAyah` / `Islamic Network` / R2) ses arşiviyle sayfa, cüz veya sure bazlı tek ortak önbelleğe indirme ve arka planda kesintisiz dinleme sunulacak *(yayın öncesi seçilecek hafız/arşiv kullanım izni doğrulanacak; arayüzden ayet takip zorunluluğu yok)*.
+  - *Arşiv & Barındırma Referansı:* `32–40 kbps` tam hatim ≈ `500–650 MB/hafız`, `64 kbps` ≈ `900 MB–1 GB/hafız`, `128–192 kbps` ≈ `1–2.5 GB/hafız`. Öne çıkan hafızlar: *El-Husari, Alafasy, Abdulbasit (Murattal/Mücevved), Minşavi, Es-Sudeys, Şuraym, El-Gamidi (40kbps), Eş-Şatıri, El-Huzeyfi (32kbps), El-Acemi, Fares Abbad, Maher Al-Muaiqly, Yasser Ad-Dussary*. **Kesin Akış:** Birincil olarak `AlQuran.cloud` / `EveryAyah` açık CDN + cihaz önbelleği *(ücretsiz uygulamada ek müracaat gerekmez, metin değiştirilmez, paywall konmaz, Hakkımızda/Kaynaklar'da hafız+kaynak belirtilir)*; ek olarak R2'da **`<= 2 GB`** sınırıyla `32–40 kbps` `2–3` hafız (veya `64 kbps` `1–2` hafız) barındırılır. **Google Drive** yalnızca ham yedek olarak tutulur.
+
+### Grup 2 — Madde 2.2 Kararları (Dualar Modülü)
+- [ ] **2.2.a** Alt barda **Dualar & Tesbihat** birleşik ikonu altında ayrı sekme olarak açılacak; yatay/dikey mod ve `pinch-to-zoom` desteklenecek.
+- [ ] **2.2.b** Kategoriler: *Kur'an Duaları*, *Hadis Duaları*, *Günlük Dualar* (*sabah-akşam, yemek, yolculuk, uyku, cami, istihare, şifa* vb.).
+- [ ] **2.2.c** Her duada **Arapça metin + opsiyonel Latin okunuş + kullanıcının dilinde (`TR / EN / AR`) anlamı + kaynak bilgisi**, ayrıca favorilere ekleme ve paylaşma özelliği bulunacak.
+- [ ] **2.2.d** **Çekirdek Paket Stratejisi:** İlk sürümde genel kabul görmüş ve yaygın en temel `~30–40` dua (*Hısnü'l-Müslim* / *Diyanet* / onaylı `daily_content` havuzu) `approved` + kaynak metadata'sıyla sunulacak; yeni onaylanan dualar zamanla `R2` (`manifest.json` SHA-256 doğrulamalı) üzerinden eklenecek.
+
+### Grup 2 — Madde 2.3 Kararları (Tesbihat & Zikirmatik)
+- [ ] **2.3.a** Alt barda **Dualar & Tesbihat** birleşik ikonu altında 2. sekme olarak açılacak; yatay/dikey mod, `pinch-to-zoom` ve `TR/EN/AR` anlam desteği bulunacak.
+- [ ] **2.3.b** **İçerik & Kaynak Genişlemesi:** 5 vakit namaz tesbihatı + ayet/hadis kaynaklı tesbihatlar yerleşik (`~20–50 KB`) başlayacak; yenileri Dualar gibi `approved` + kaynak metadata + `R2` (SHA-256) ile eklenecek.
+- [ ] **2.3.c** **Sınırsız Favori & Zincirleme Akış:** Kullanıcı istediği kadar favori zikri kendi hedef sayısıyla (*ör. 33, 77, 99, 100*) ekleyebilecek; biri tamamlandığında titreşim + uyarı sesiyle otomatik sıradaki favori zikre geçecek.
+- [ ] **2.3.d** **Sayaç & Durdur/Devam:** Serbest/hazır hedef seçimi, durdur/devam et (kaldığı yerden devam) ve `1→N` ileri / `N→0` geri sayım yönü tercihi sunulacak.
+- [ ] **2.3.e** **Kilit / Odak Modu:** Android'de kilit ekranı üstü (`showWhenLocked`) + karartılmış AMOLED ekran (+ ses tuşu); iOS'ta tam ekran karartılmış odak kilidi kullanılacak. Çekilen zikrin metni/anlamı isteğe bağlı görünür olacak; yanlışlıkla çıkmayı önlemek için *"2 sn basılı tut / kaydırarak kilidi aç"* güvenli çıkışı uygulanacak.
+
+### Grup 2 — Madde 2.4 Kararları (Dini, Resmi & Özel Günler Takvimi)
+- [ ] **2.4.a** Dinamik aylık ızgara yerine sade, hızlı **filtreli kronolojik liste** kullanılacak; üstte **Dini Günler**, **Resmi Günler** ve **Özel Günler** (*Öğretmenler, Anneler, Hemşireler, Engelliler Günü* vb.) onay kutuları bulunacak.
+- [ ] **2.4.b** Seçilen kategoriler tarih sırasıyla (Miladi + Diyanet Hicri tarih) listelenecek; koyu/siyah metinle **Dini Günler açık yeşil**, **Resmi Günler açık mavi**, **Özel Günler açık portakal** satır tonunda ayrıştırılacak.
+- [ ] **2.4.c** **Çok Ülkeli Veri:** Dini günler `religious_days_YYYY.json` (`1.10`), Resmi günler ücretsiz `Nager.Date` (`date.nager.at`, `100+` ülke, yıllık önbellekli), Özel günler küçük `TR/EN/AR` JSON'dan alınacak; varsayılan ülke aktif konumdan gelir, kullanıcı üstten değiştirebilir.
+
+### Grup 2 — Madde 2.5 Taslak Notları (Yakındaki Camiler — Karar Bekliyor)
+- **Kullanıcı Hedefi:** Yakındaki cami/mescidleri doğru bulmak; eksik/hatalı yerler için *"Burada cami/mescid var mı?"*, Cami/Mescid ayrımı, opsiyonel isim ve **WC / Abdesthane / Bay-Bayan** bilgisini kendi altyapımızda toplayıp sunmak.
+- **Teknik & Yasal Kısıtlar:**
+  1. Ticari harita API'leri (Google Places, HERE vb.) ücretli/kotalıdır ve verilerini kendi DB'de saklayıp dağıtmayı yasaklar; yasal ve ücretsiz tek kaynak **OpenStreetMap (`OSM Overpass API`)** + harici harita yönlendirmesidir.
+  2. `R2` yalnızca okuma içindir; kullanıcı katkısı toplamak için yazma API'si (`Cloudflare Worker + D1`) gerekir.
+  3. Çift kayıt (`~50 m` birleştirme), spam/moderasyon (`onay kuyruğu / çoklu doğrulama`) ve anonim `UUID` + `rate limit` yönetimi gerekir.
+- **3 Alternatif (Sonraki Oturumda Seçilecek):**
+  - **A (En Hafif):** `OSM Overpass` ile ücretsiz liste + yol tarifi için cihazdaki Google/Apple/Yandex Maps açılır (`0` sunucu/moderasyon yükü).
+  - **B (Tam Topluluk Katmanı):** `OSM + R2` okuma; `Worker + D1` üzerinden kullanıcı katkısı (Mescid/WC/Abdesthane/Bayan/Var-Yok) toplanıp onay sonrası `R2` JSON'a basılır.
+  - **C (Fazlı Geçiş — Önerilen):** Önce **A** ile sağlam çıkılır; kullanıcı tabanı büyüyünce **B** ayrı fazda eklenir.
+
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
 - [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
@@ -205,16 +262,16 @@ Tarih: 2026-12-08
 - [x] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`) *(kararlaştırıldı)*
 - [x] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri *(kararlaştırıldı)*
 - [x] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi *(kararlaştırıldı)*
-- [ ] **1.10** Özel gün ve geceler ile ilgili çalışma yapısı (`religious_days_YYYY.json` / kart)
-- [ ] **1.11** Yeni eklenecek yapıların sayfa altında uygun bir panel üzerine yerleştirilmesi
-- [ ] **1.12** Ayarlar Üst Dil Seçici (`TR/EN/AR` + `ElArabiye.svg`) & `Shared Settings v2` (akordeon + ortak bölümler)
-- [ ] **1.13** Çift Kanallı Güncelleme (`gp` vs `Direct/R2/GitHub`) & `Eco-SDK` (`haydi_namaza`, 7 gün)
+- [x] **1.10** Özel gün ve geceler ile ilgili çalışma yapısı (`religious_days_YYYY.json` / kart) *(kararlaştırıldı)*
+- [x] **1.11** Yeni eklenecek yapıların sayfa altında uygun bir panel üzerine yerleştirilmesi *(kararlaştırıldı)*
+- [x] **1.12** Ayarlar Üst Dil Seçici (`TR/EN/AR` + `ElArabiye.svg`) & `Shared Settings v2` (akordeon + ortak bölümler) *(kararlaştırıldı)*
+- [x] **1.13** Çift Kanallı Güncelleme (`gp` vs `Direct/R2/GitHub`) & `Eco-SDK` (`haydi_namaza`, 7 gün) *(kararlaştırıldı)*
 
 ### Grup 2 — Eklenecek Yeni Modüller
-- [ ] **2.1** Kur'an-ı Kerim okuma yapısı *(R2 metin + meal + kaldığım yer/hatim)*
-- [ ] **2.2** Dualar modülü *(R2 On-Demand)*
-- [ ] **2.3** Tesbihler / Tesbihat & Zikirmatik
-- [ ] **2.4** Hicri Takvim & Dini Günler modülü
+- [x] **2.1** Kur'an-ı Kerim okuma yapısı *(mealsiz Arapça metin + pinch-to-zoom + çoklu ayet yer imi + ücretsiz tilavet — kararlaştırıldı)*
+- [x] **2.2** Dualar modülü *(çekirdek paket + R2 On-Demand SHA-256 — kararlaştırıldı)*
+- [x] **2.3** Tesbihler / Tesbihat & Zikirmatik *(zincirleme favori + kilit/odak modu — kararlaştırıldı)*
+- [x] **2.4** Hicri Takvim & Dini Günler modülü *(Dini/Resmi/Özel günler renkli kronolojik liste + Nager.Date — kararlaştırıldı)*
 - [ ] **2.5** Yakındaki Camiler
 - [ ] **2.6** Kaza takibi *(uygunluk & kapsam istişaresi)*
 - [ ] **2.7** İbadet veya tesbihat takibi / günlük amel takibi *(istişare)*

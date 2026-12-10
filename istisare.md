@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.8 tamamlandı**.
+> **Aktif İstişare Noktası:** Grup 1 — Madde **1.1–1.9 tamamlandı**.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -190,6 +190,11 @@ Tarih: 2026-12-08
 - [ ] **1.8.c** `UUID v4` kurulum kimliğiyle `1` ana konum, en fazla `10` favori konum ve yıllık en fazla **`50` benzersiz konum** indirme kotası uygulanacak *(`CORE.md` `IST-009` notu `50` olarak hizalanacak)*.
 - [ ] **1.8.d** Konum indirmeleri tekil/sıralı (`1–2` eşzamanlı istek + kısa debounce) yapılacak; ek günlük/haftalık indirme kotası konulmayacak.
 
+### Grup 1 — Madde 1.9 Kararları (Diyanet Hicri Takvim Verisi)
+- [ ] **1.9.a** Hicri tarih birincil kaynağı olarak Diyanet verisi (`Avkat` → gömülü `assets/data/hijri/hijri_YYYY.json` + R2 `hijri_YYYY.json`) kullanılacak; uygulama kurulum/ilk vakit çekiminde ve yıl geçişinde güncel yılı yerelde önbelleğe alacak.
+- [ ] **1.9.b** Diyanet Hicri ay adları (`1..12`) uygulama diline (`TR / EN / AR`) göre gösterilecek.
+- [ ] **1.9.c** `_toHijri` algoritmik hesabı (`2026`'da 256, `2027`'de 90 gün sapma) birincil akıştan kaldırılıp yalnızca Diyanet verisi bulunmayan uzak/geçmiş yıllar için son çare yedeği olarak bırakılacak.
+
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
 - [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
@@ -199,7 +204,7 @@ Tarih: 2026-12-08
 - [x] **1.6** Günlük yayınlanan bilgilerin doğrudan sosyal medyada paylaşılabilmesi *(kararlaştırıldı)*
 - [x] **1.7** Vakitlerin Cloudflare R2'dan çekilmesi ve çekilemezse fallback ihtimalleri (`imsakiyem` / `Aladhan` / `PrayerEngine`) *(kararlaştırıldı)*
 - [x] **1.8** 7, 15 veya 30 günlük vakitlerin yerel ortama indirilmesi / önbellek düzenlemeleri *(kararlaştırıldı)*
-- [ ] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi
+- [x] **1.9** Hicri tarih yapısının Diyanet verisinden çekilmesi düzenlemesi *(kararlaştırıldı)*
 - [ ] **1.10** Özel gün ve geceler ile ilgili çalışma yapısı (`religious_days_YYYY.json` / kart)
 - [ ] **1.11** Yeni eklenecek yapıların sayfa altında uygun bir panel üzerine yerleştirilmesi
 - [ ] **1.12** Ayarlar Üst Dil Seçici (`TR/EN/AR` + `ElArabiye.svg`) & `Shared Settings v2` (akordeon + ortak bölümler)

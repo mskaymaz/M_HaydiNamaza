@@ -2,7 +2,7 @@
 
 ## Unreleased (2026-12-10)
 
-- Recorded Group 1 consultation decisions 1.7–1.8 (R2-first prayer source priority, annual city cache, 50/year location quota) in `istisare.md`.
+- Recorded Group 1 consultation decisions 1.7–1.9 (R2-first prayer source priority, annual city cache, 50/year location quota, Diyanet Hijri source) in `istisare.md`.
 
 ## 1.0.4+5
 

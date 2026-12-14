@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 2 — Madde **2.1–2.4 tamamlandı**; **2.5 (Yakındaki Camiler)** taslak seçenekleri (`A / B / C`) kaydedildi, karar sonraki oturumda verilecek *(2026-12-10 21:29 — ev)*.
+> **Aktif İstişare Noktası:** Grup 2 — Madde **2.1–2.5 tamamlandı**; sıradaki: **2.6 (Kaza takibi)** *(2026-12-14 12:43 — işyeri)*.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -241,16 +241,11 @@ Tarih: 2026-12-08
 - [ ] **2.4.b** Seçilen kategoriler tarih sırasıyla (Miladi + Diyanet Hicri tarih) listelenecek; koyu/siyah metinle **Dini Günler açık yeşil**, **Resmi Günler açık mavi**, **Özel Günler açık portakal** satır tonunda ayrıştırılacak.
 - [ ] **2.4.c** **Çok Ülkeli Veri:** Dini günler `religious_days_YYYY.json` (`1.10`), Resmi günler ücretsiz `Nager.Date` (`date.nager.at`, `100+` ülke, yıllık önbellekli), Özel günler küçük `TR/EN/AR` JSON'dan alınacak; varsayılan ülke aktif konumdan gelir, kullanıcı üstten değiştirebilir.
 
-### Grup 2 — Madde 2.5 Taslak Notları (Yakındaki Camiler — Karar Bekliyor)
-- **Kullanıcı Hedefi:** Yakındaki cami/mescidleri doğru bulmak; eksik/hatalı yerler için *"Burada cami/mescid var mı?"*, Cami/Mescid ayrımı, opsiyonel isim ve **WC / Abdesthane / Bay-Bayan** bilgisini kendi altyapımızda toplayıp sunmak.
-- **Teknik & Yasal Kısıtlar:**
-  1. Ticari harita API'leri (Google Places, HERE vb.) ücretli/kotalıdır ve verilerini kendi DB'de saklayıp dağıtmayı yasaklar; yasal ve ücretsiz tek kaynak **OpenStreetMap (`OSM Overpass API`)** + harici harita yönlendirmesidir.
-  2. `R2` yalnızca okuma içindir; kullanıcı katkısı toplamak için yazma API'si (`Cloudflare Worker + D1`) gerekir.
-  3. Çift kayıt (`~50 m` birleştirme), spam/moderasyon (`onay kuyruğu / çoklu doğrulama`) ve anonim `UUID` + `rate limit` yönetimi gerekir.
-- **3 Alternatif (Sonraki Oturumda Seçilecek):**
-  - **A (En Hafif):** `OSM Overpass` ile ücretsiz liste + yol tarifi için cihazdaki Google/Apple/Yandex Maps açılır (`0` sunucu/moderasyon yükü).
-  - **B (Tam Topluluk Katmanı):** `OSM + R2` okuma; `Worker + D1` üzerinden kullanıcı katkısı (Mescid/WC/Abdesthane/Bayan/Var-Yok) toplanıp onay sonrası `R2` JSON'a basılır.
-  - **C (Fazlı Geçiş — Önerilen):** Önce **A** ile sağlam çıkılır; kullanıcı tabanı büyüyünce **B** ayrı fazda eklenir.
+### Grup 2 — Madde 2.5 Kararları (Yakındaki Camiler & Ortak Harita Altyapısı — `IST-014`)
+- [ ] **2.5.a (Kapsam & Reklamsız İlke):** `M_HaydiNamaza` yalnızca reklamsız cami, mescit ve ibadet yeri sosyal faydalarını (*bay/bayan yeri, WC, abdesthane, engelli girişi, otopark*) sunar; `OSM + Worker + D1 + R2` arka ucu `IST-014` (`En Yakın`) ile ortak kullanılır.
+- [ ] **2.5.b (Zemin Tepsisi + GPS Asetat & Çift Harita):** Sokak/bina altlığı ile `D1 + R2` mekan verimiz birbirinden bağımsızdır (`lat, lon` GPS koordinatına çivili; dış harita değişse bile veri kaybolmaz). İlk fazda ücretsiz **OSM** altlığıyla çıkılır; aktif bölgelerde/Türkiye'de açık kaynak **`Protomaps PMTiles`** (`BSD-3`, `~1–2 GB`, `$0` R2 barındırma + `© OpenStreetMap` atfı) devreye alınır. Düşük trafikli yurt dışı bölgelerde `OSM` + sakin `IST-009` kaynak uyarısı (*"Temel harita verisi (`OSM`); yerel doğrulama bekleniyor"*) gösterilir.
+- [ ] **2.5.c (Bölgesel Mini JSON, Yüksek Trafik & Kotalar):** Mekan verileri `Geohash`/il-ilçe bazlı **`5–50 KB` mini JSON**'lara bölünüp `Cloudflare CDN + R2` üzerinden statik sunulur (`$0` egress, `Worker` okumalarda harcanmaz, `50K–200K` eşzamanlı kullanıcıda `<50 ms` yanıt). Verisi olmayan yeni bölgelerde `Worker` tek seferlik `OSM Overpass` çekimiyle `R2` dosyasını oluşturur. `1 milyon` mekan `~0.5–1 GB` tutar (`10 GB R2` + `5 GB D1` ücretsiz sınır; aşım durumunda `Backblaze B2` `10 GB` ücretsiz entegrasyonu veya `$0.015/GB/ay` R2 kullanılır).
+- [ ] **2.5.d (Güvenlik, Kayıtsız Kimlik & Aşamalı Doğrulama):** İlk açılışta `Android Keystore / iOS Keychain` üzerinde sessiz `UUID v4` + gizli anahtar üretilir (üyelik/şifre yok, isteğe bağlı puan yedekleme kodu). Gönderimlerde `UUID + rate-limit + GPS yakınlık (~100–200 m)` kilidi uygulanır. Onay eşiği (`~50 m` çap): **`1`** oy → `D1` aday kuyruğu; **`2–3`** farklı cihaz → **Ön Onaylı** (`R2`); **`5`** farklı cihaz → **Kesin Doğrulanmış**; **`3`** itiraz → askıya alma/yeniden oylama; **`20+`** doğrulanmış katkı (*Güvenilir Katkıcı*) → yeni kayıt doğrudan **Ön Onaylı**.
 
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
@@ -272,7 +267,7 @@ Tarih: 2026-12-08
 - [x] **2.2** Dualar modülü *(çekirdek paket + R2 On-Demand SHA-256 — kararlaştırıldı)*
 - [x] **2.3** Tesbihler / Tesbihat & Zikirmatik *(zincirleme favori + kilit/odak modu — kararlaştırıldı)*
 - [x] **2.4** Hicri Takvim & Dini Günler modülü *(Dini/Resmi/Özel günler renkli kronolojik liste + Nager.Date — kararlaştırıldı)*
-- [ ] **2.5** Yakındaki Camiler
+- [x] **2.5** Yakındaki Camiler *(kararlaştırıldı — `OSM + PMTiles` çift harita, `R2` mini JSON & `1/2–3/5` onay)*
 - [ ] **2.6** Kaza takibi *(uygunluk & kapsam istişaresi)*
 - [ ] **2.7** İbadet veya tesbihat takibi / günlük amel takibi *(istişare)*
 

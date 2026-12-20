@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## Unreleased (2026-12-13)
+
+- `13.12.2026 - 23:59`: `AGENTS.md` ve `IST-001` kapsamına harici repo/push-pull sınırı, detaylı dal kontrolü, minimal arka plan uyarısı, sade etkileşim/event farkındalığı, özet risk/alternatif sunumu, büyük değişiklikte ölü kod denetimi ve zorunlu mikro-parça analizi kuralları eklendi.
+
 ## Unreleased (2026-12-10)
 
 - Recorded Group 1 consultation decisions 1.7–1.9 (R2-first prayer source priority, annual city cache, 50/year location quota, Diyanet Hijri source) in `istisare.md`.

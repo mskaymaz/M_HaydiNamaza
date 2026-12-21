@@ -142,7 +142,7 @@ Tarih: 2026-12-08
 ## 9. 5 Gruplu Ana İstişare Yol Haritası (Madde Madde Görüşülecek)
 
 > **Çalışma Protokolü:** Önce Grup 1'den Grup 5'e kadar tüm maddeler sırayla ve ayrıntılı olarak istişare edilecek, her maddenin kararı bu dosyaya (`istisare.md`) işlenecektir. Tüm istişare maddeleri tamamlanmadan uygulama/kodlama aşamasına geçilmeyecektir; tüm maddeler tamamlandıktan sonra `tasks.md` güncellenip yapım aşamasına geçilecektir.
-> **Aktif İstişare Noktası:** Grup 2 — Madde **2.1–2.5 tamamlandı**; sıradaki: **2.6 (Kaza takibi)** *(2026-12-14 12:43 — işyeri)*.
+> **Aktif İstişare Noktası:** **Grup 1 (`1.1–1.13`) ve Grup 2 (`2.1–2.7`) tamamlandı**; sıradaki: **Grup 3 — Madde 3.1 (`lib/core/platform/` soyutlama katmanı)** *(2026-12-14)*.
 
 ### Grup 1 — Madde 1.1 & 1.2 Kararları (Üst Panel + Widget + Kerahat Vakti)
 - [ ] **1.1.a** Üst panel ile sistem çubuğu (status bar) arasındaki boşluk, kutular arası standart boşlukla aynı açıklıkta ayarlanacak.
@@ -247,6 +247,18 @@ Tarih: 2026-12-08
 - [ ] **2.5.c (Bölgesel Mini JSON, Yüksek Trafik & Kotalar):** Mekan verileri `Geohash`/il-ilçe bazlı **`5–50 KB` mini JSON**'lara bölünüp `Cloudflare CDN + R2` üzerinden statik sunulur (`$0` egress, `Worker` okumalarda harcanmaz, `50K–200K` eşzamanlı kullanıcıda `<50 ms` yanıt). Verisi olmayan yeni bölgelerde `Worker` tek seferlik `OSM Overpass` çekimiyle `R2` dosyasını oluşturur. `1 milyon` mekan `~0.5–1 GB` tutar (`10 GB R2` + `5 GB D1` ücretsiz sınır; aşım durumunda `Backblaze B2` `10 GB` ücretsiz entegrasyonu veya `$0.015/GB/ay` R2 kullanılır).
 - [ ] **2.5.d (Güvenlik, Kayıtsız Kimlik & Aşamalı Doğrulama):** İlk açılışta `Android Keystore / iOS Keychain` üzerinde sessiz `UUID v4` + gizli anahtar üretilir (üyelik/şifre yok, isteğe bağlı puan yedekleme kodu). Gönderimlerde `UUID + rate-limit + GPS yakınlık (~100–200 m)` kilidi uygulanır. Onay eşiği (`~50 m` çap): **`1`** oy → `D1` aday kuyruğu; **`2–3`** farklı cihaz → **Ön Onaylı** (`R2`); **`5`** farklı cihaz → **Kesin Doğrulanmış**; **`3`** itiraz → askıya alma/yeniden oylama; **`20+`** doğrulanmış katkı (*Güvenilir Katkıcı*) → yeni kayıt doğrudan **Ön Onaylı**.
 
+### Grup 2 — Madde 2.6 Kararları (Kaza Namazı & Kaza Orucu Takibi)
+- [ ] **2.6.a (Kapsam Sınırı — Fıkıh/Rehber Yok):** Uygulama içinde yüzeysel veya derin fıkıh/ilmihal/S.S.S. metni yayınlanmaz *(mezhep ihtilaflarından kaçınmak ve kaynağına yönlendirmek için tüm dini hüküm/hesap seçimleri nötr araç olarak kullanıcının kendi tercihine bırakılır)*.
+- [ ] **2.6.b (Esnek Borç Hesaplama Sihirbazı):** Parçalı/kesintili yıl-ay aralıkları, isteğe bağlı Vitir ve özel hal/lohusalık gün düşümü, Seferi (2 rekat) desteği ve hesap sonrası **tam manuel düzenleme** sunulur.
+- [ ] **2.6.c (Çetele, Takvim & Günlük Vakit Entegrasyonu):** **Sabah, Öğle, İkindi, Akşam, Yatsı, Vitir** + **Kaza Orucu** sayaçları; tek dokunuş (`-1` / `+1`), geri al (`undo`), *"1 tam gün düştüm"* toplu güncellemesi, görsel **takvim + sayaç çift modu**, günlük kılınamayan farzı kazaya aktarma ve *"Her vaktin ardından 1 kaza"* hatırlatıcısı yer alır.
+- [ ] **2.6.d (Esnek Tempo, Widget & Kayıpsız Yedek):** *"Günde X vakit / Haftada Y gün"* esnek temposuna göre dinamik **tahmini bitiş tarihi** ve seri (`streak`) gösterilir; ana ekran widget'ından doğrudan `-1` düşülebilir. Veriler tamamen çevrimdışı saklanır; `JSON / CSV / PDF` dışa-içe aktarma, çoklu profil ve isteğe bağlı **Google Drive / iCloud** app-only yedeği desteklenir.
+
+### Grup 2 — Madde 2.7 Kararları (İbadet & Güzel Amel Takibi)
+- [ ] **2.7.a (Konumlandırma & Ayrım):** Günlük tesbihat takibi **Dualar & Tesbihat (`2.2–2.3`)** altında kalır; **2.7 (İbadet & Güzel Amel Takibi)** ise alt bar'da **2.6 (Kaza Takibi)** ile birleşik ikon altında **2. sekme** olarak yer alır.
+- [ ] **2.7.b (Geniş Amel Kütüphanesi & Özel Amel):** `docs/amel_kutuphanesi.md` içinde yer alan `8` kategorili (`40+` şablon: *Aile/Sıla-i Rahim, Müslüman Kardeşlik, Komşuluk, Sadaka/İnfak, Dil/Ahlak, Nafile/Kur'an, Çevre/Merhamet, İş/Emanet/Kul Hakkı*) hazır amel listesi sunulur; kullanıcı günlük/haftalık/aylık özel amel de ekleyebilir.
+- [ ] **2.7.c (Çift Tamamlama, Hedef & Isı Haritası):** Tek dokunuşlu *"Yaptım"* veya hedefli *"Miktar/Sayaç"* (ör. Kur'an `5/20` sayfa) desteklenir. Süreli kişisel hedefler (*"40 Gün Teheccüd"*), gün sonu cihaza özel muhasebe notu, `365` günlük **ısı haritası (`Heatmap`)** ve **Mazeret/Özel Hal Duraklatması** yer alır.
+- [ ] **2.7.d (Mutlak Gizlilik — Paylaşım Yok):** İbadet ve amel verileri yalnızca cihaz içinde çevrimdışı tutulur (isteğe bağlı `JSON`/Drive yedeği); riya/gösteriş olmaması için sosyal paylaşım butonu konmaz.
+
 ### Grup 1 — Mevcut Arayüz, Vakitler & Ortak Altyapı Düzeltmeleri
 - [x] **1.1** Üst panel yapısındaki düzenlemeler *(kararlaştırıldı)*
 - [x] **1.2** Widget yapısındaki (üst panelle ilişkili) düzenlemeler *(kararlaştırıldı)*
@@ -268,8 +280,8 @@ Tarih: 2026-12-08
 - [x] **2.3** Tesbihler / Tesbihat & Zikirmatik *(zincirleme favori + kilit/odak modu — kararlaştırıldı)*
 - [x] **2.4** Hicri Takvim & Dini Günler modülü *(Dini/Resmi/Özel günler renkli kronolojik liste + Nager.Date — kararlaştırıldı)*
 - [x] **2.5** Yakındaki Camiler *(kararlaştırıldı — `OSM + PMTiles` çift harita, `R2` mini JSON & `1/2–3/5` onay)*
-- [ ] **2.6** Kaza takibi *(uygunluk & kapsam istişaresi)*
-- [ ] **2.7** İbadet veya tesbihat takibi / günlük amel takibi *(istişare)*
+- [x] **2.6** Kaza takibi *(kararlaştırıldı — fıkıh rehberi hariç; parçalı hesaplayıcı, takvim+çetele, vakit entegrasyonu, widget & çoklu yedek)*
+- [x] **2.7** İbadet veya tesbihat takibi / günlük amel takibi *(kararlaştırıldı — tesbihat `2.2–2.3` altında; `2.6` altında 2. sekme, `8` kategorili sosyal/ahlaki amel kataloğu & gizli ısı haritası)*
 
 ### Grup 3 — Multiplatform & Veri Mimarisi
 - [ ] **3.1** `lib/core/platform/` soyutlama katmanı *(Android / iOS / Desktop yetenek farkları)*

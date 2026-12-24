@@ -1,12 +1,13 @@
 # STATE.md
 
-last_update: 2026-12-14
+last_update: 2026-12-24
 project: M_HaydiNamaza
 status: main_and_flu_merged_with_istisare
 active_phase: flutter_dart_migration_and_multiplatform_prep
 active_task: TASKS_FLU-phase-8-google-play-prep-and-release
 blockers: []
 next_step:
+  - Kur'an-ı Kerim Arapça metin PDF'leri (`docs/mushaf/` → `docs/Quran/mushaf/`, 4 dosya, ~48,7 MB) commit/push edildi (`e1a2553`, `2026-12-24 16:14`); yerel ve `origin/main` eşit.
   - `AGENTS.md` ve `IST-001` (`001-uygulama-anayasasi-ve-repo-mimarisi.md`) yeni kurallarla (harici repo/dal sınırı, minimal arka plan uyarısı, sade etkileşim & event farkındalığı, özet risk/alternatif, ölü kod denetimi, zorunlu mikro-parça analizi) güncellendi (`2026-12-13 23:59`).
   - `main` and `flu` branches merged cleanly (`Phase 1-7` + `2027 TR/R2` + `8608 Qibla`).
   - Roadmap tracked in `Besmele/TASKS_FLU.md` and multiplatform consultation notes in `istisare.md` (Grup 1 `1.1–1.13` ve Grup 2 `2.1–2.7` tamamlandı; sıradaki: `Grup 3 — 3.1 lib/core/platform/ soyutlama katmanı` — `2026-12-14`).

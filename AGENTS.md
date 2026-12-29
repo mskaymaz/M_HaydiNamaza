@@ -68,6 +68,12 @@ This file is the only bootstrap file for AI coding assistants.
 ## Diyanet 2027+ Vakit, Kıble & Cloudflare R2 Veri Rehberi
 - 2027+ yıllık vakitler (Cloudflare R2 `media.msklabs.org` + yerel TR paketi) ve küresel kıble veri şeması için `docs/DIYANET_R2_VERI_MIMARISI.md` dosyasını okuyun.
 
+## IST-017 Grup 2 (`2.1–2.7`) Modül & Ortak Kararları (`2026-12-29`)
+- Tüm modül kararları (ortada sabit Ana Sayfa + kayan `2+1+2` alt bar, modül indirme/kaldırma, Ayet/Hadis kaynaklı & Latin okunuşsuz `2.2 Dualar`, `2.3` özel zikir/ses/geçmiş, `2.4` yıllık takvim+Hicri+hatırlatıcı, `2.5` ön plan `~100–150 m` Erkek/Kadın ayrımlı cami soruları, `2.6` `+1/-1`+Drive+PDF rapor, `2.7` Manevi/Sosyal Etkileşim) için **`docs/IST-017_GRUP2_KARARLARI.md`** dosyasını okuyun ve ihmal etmeyin.
+
+## Commit / Push Tetikleyici (`CP yapalım`)
+- **`CP yapalım`:** Değişiklikleri `git commit` edip `git push` ile uzak depoya gönderir (commit mesajı: Türkçe özet + `(yy/mm/dd_hh.mm)`).
+
 ## IST-001 Anayasa Hizalaması (`Kategori Genel`)
 - **Ek Komut Sözlüğü:** `eko tek adım` (yalnızca tek madde), `eko token` (min araç, 2–5 satır çıktı), `banaver` (komutu kullanıcı çalıştırır), `temizle` (`IST-019`), `yedek` (`R.YYMMDD-HHMM`), `mola` (`STATE.md` + `CHANGELOG.md` güncelle).
 - **Cerrahi Müdahale & Maliyet:** `150` satırdan uzun dosyalarda yalnızca ilgili blok düzenlenir (`diff-only`); ana ekran/stüdyo üst tavanı `650` satırdır; tüm servis/paket seçimlerinde `Free-First` (sıfır maliyet) zorunludur.
